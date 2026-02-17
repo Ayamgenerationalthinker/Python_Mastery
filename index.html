@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Mastery — Complete Developer Course</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--s1:#0e1117;--s2:#141a24;--s3:#1a2035;--bd:#1e2535;--bd2:#273045;--py:#3572A5;--pyl:#4d94d4;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--purple:#a855f7;--cyan:#06b6d4;--orange:#f97316;--pink:#ec4899;--txt:#e2e8f0;--mu:#64748b;--mu2:#94a3b8;--cb:#050709;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:var(--s1);}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px;}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .6s;}
+#splash.out{opacity:0;pointer-events:none;}
+.sp-snake{font-size:72px;}
+.sp-title{font-size:44px;font-weight:900;letter-spacing:-2px;}
+.sp-title b{color:var(--pyl);}
+.sp-sub{color:var(--mu2);font-size:16px;}
+.sp-bar{width:280px;height:4px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.sp-fill{height:100%;background:linear-gradient(90deg,var(--py),var(--cyan));border-radius:2px;animation:spfill 2.4s ease forwards;}
+@keyframes spfill{from{width:0}to{width:100%}}
+
+/* TOP BAR */
+#app{display:none;min-height:100vh;}
+.bar{position:fixed;top:0;left:0;right:0;z-index:500;height:54px;background:rgba(7,9,15,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 18px;gap:14px;}
+.bar-logo{font-size:17px;font-weight:900;white-space:nowrap;letter-spacing:-.5px;}
+.bar-logo b{color:var(--pyl);}
+.bar-prog-wrap{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.bar-prog{height:100%;background:linear-gradient(90deg,var(--py),var(--green));border-radius:2px;transition:width .4s ease;width:0;}
+.bar-stat{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--mu2);white-space:nowrap;}
+.bar-search{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:6px 12px;font-family:'Outfit',sans-serif;font-size:13px;color:var(--txt);outline:none;width:190px;}
+.bar-search::placeholder{color:var(--mu);}
+.bar-search:focus{border-color:var(--py);}
+
+/* LAYOUT */
+.layout{display:flex;padding-top:54px;min-height:100vh;}
+.sidebar{width:268px;min-width:268px;background:var(--s1);border-right:1px solid var(--bd);position:fixed;top:54px;bottom:0;overflow-y:auto;padding:8px 0 40px;}
+.sg-hdr{padding:14px 16px 4px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);font-weight:600;}
+.si{display:flex;align-items:center;gap:9px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:500;color:var(--mu2);transition:all .15s;border-left:2px solid transparent;}
+.si:hover{background:var(--s2);color:var(--txt);}
+.si.active{background:var(--s2);color:var(--pyl);border-left-color:var(--pyl);}
+.si.done{color:var(--green);}
+.si .icon{font-size:14px;flex-shrink:0;}
+.si .lbl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.si .sc{font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--s3);padding:2px 5px;border-radius:8px;flex-shrink:0;}
+.si.done .sc{background:rgba(34,197,94,.15);color:var(--green);}
+.si.partial .sc{background:rgba(234,179,8,.15);color:var(--yellow);}
+
+/* MAIN */
+.main{margin-left:268px;flex:1;padding:32px 36px 80px;max-width:980px;}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+.home-hero{padding:10px 0 36px;}
+.home-hero h1{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:14px;}
+.hl1{color:var(--pyl);}
+.hl2{color:var(--green);}
+.hl3{color:var(--orange);}
+.hl4{color:var(--cyan);}
+.home-hero p{font-size:17px;color:var(--mu2);max-width:580px;line-height:1.6;margin-bottom:28px;}
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px;}
+.stat-card{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:18px;text-align:center;}
+.stat-num{font-size:30px;font-weight:900;font-family:'JetBrains Mono',monospace;color:var(--pyl);}
+.stat-lbl{font-size:12px;color:var(--mu);margin-top:3px;}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.mc{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:22px;cursor:pointer;transition:all .2s;}
+.mc:hover{border-color:var(--py);transform:translateY(-2px);}
+.mc-icon{font-size:28px;margin-bottom:10px;}
+.mc-name{font-size:17px;font-weight:800;margin-bottom:5px;}
+.mc-desc{font-size:13px;color:var(--mu2);line-height:1.5;}
+.mc-count{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--mu);margin-top:8px;}
+
+/* TOPIC PAGE */
+.t-breadcrumb{font-size:12px;color:var(--mu);margin-bottom:10px;font-family:'JetBrains Mono',monospace;}
+.t-breadcrumb span{color:var(--pyl);}
+.t-title{font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:8px;}
+.t-desc{font-size:16px;color:var(--mu2);line-height:1.6;max-width:700px;margin-bottom:24px;}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:22px;position:relative;overflow:hidden;}
+.card-bar{position:absolute;top:0;left:0;width:3px;height:100%;}
+.card h3{font-size:15px;font-weight:700;margin-bottom:10px;}
+.card p,.card li{font-size:13px;color:var(--mu2);line-height:1.7;}
+.card ul{padding-left:18px;}
+
+/* CODE */
+.code-wrap{background:var(--cb);border:1px solid var(--bd);border-radius:9px;overflow:hidden;margin:12px 0 0;}
+.code-top{background:var(--s2);border-bottom:1px solid var(--bd);padding:7px 14px;display:flex;align-items:center;gap:6px;}
+.cdot{width:9px;height:9px;border-radius:50%;}
+.clbl{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--mu);margin-left:auto;}
+pre{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.85;overflow-x:auto;white-space:pre;}
+.kw{color:#c792ea;}.fn{color:var(--cyan);}.st{color:var(--green);}.nm{color:#ff9d45;}.cm{color:#3d5066;font-style:italic;}.cls{color:var(--yellow);}.bi{color:#82aaff;}.op{color:#89ddff;}
+
+/* OBJECTIVES */
+.sec-hdr{display:flex;align-items:center;gap:10px;margin:30px 0 14px;}
+.sec-hdr h2{font-size:20px;font-weight:800;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(53,114,165,.2);color:var(--pyl);border:1px solid rgba(53,114,165,.3);padding:2px 9px;border-radius:9px;}
+.obj-list{display:grid;gap:7px;margin-bottom:28px;}
+.obj{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:var(--s1);border:1px solid var(--bd);border-radius:9px;font-size:13.5px;line-height:1.6;}
+.obj-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pyl);background:rgba(53,114,165,.15);padding:2px 6px;border-radius:5px;flex-shrink:0;margin-top:1px;}
+.obj p{color:var(--mu2);}
+.obj p strong{color:var(--txt);}
+.obj p code{font-family:'JetBrains Mono',monospace;background:var(--s3);color:var(--cyan);padding:1px 5px;border-radius:4px;font-size:.88em;}
+
+/* QUIZ */
+.quiz-hdr{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px;}
+.quiz-hdr h2{font-size:20px;font-weight:800;}
+.quiz-prog{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mu);}
+.prob{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:24px;margin-bottom:12px;transition:border-color .25s;}
+.prob.ok{border-color:var(--green);background:rgba(34,197,94,.03);}
+.prob.no{border-color:var(--red);background:rgba(239,68,68,.03);}
+.pnum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);margin-bottom:7px;}
+.pq{font-size:15px;font-weight:600;line-height:1.5;margin-bottom:4px;}
+.pctx{font-size:13px;color:var(--mu2);margin-bottom:11px;line-height:1.5;}
+.pcode{background:var(--cb);border:1px solid var(--bd);border-radius:7px;padding:12px 15px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;margin-bottom:13px;overflow-x:auto;white-space:pre;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.opt{padding:10px 14px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--txt);cursor:pointer;text-align:left;transition:all .15s;}
+.opt:hover:not(:disabled){border-color:var(--py);background:rgba(53,114,165,.1);}
+.opt.ok{background:rgba(34,197,94,.12);border-color:var(--green);color:var(--green);}
+.opt.no{background:rgba(239,68,68,.1);border-color:var(--red);color:var(--red);}
+.opt:disabled{cursor:default;}
+.fb{margin-top:11px;padding:11px 14px;border-radius:7px;font-size:13px;line-height:1.6;display:none;}
+.fb.show{display:block;}
+.fb.ok{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);color:#86efac;}
+.fb.no{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);color:#fca5a5;}
+
+/* RESULT */
+.result{display:none;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:32px;text-align:center;margin-top:20px;}
+.result.show{display:block;animation:fadeUp .4s ease;}
+.res-emoji{font-size:52px;margin-bottom:10px;}
+.res-score{font-size:50px;font-weight:900;font-family:'JetBrains Mono',monospace;margin-bottom:6px;}
+.res-lbl{font-size:15px;color:var(--mu2);margin-bottom:18px;}
+.res-bar{height:7px;background:var(--s3);border-radius:4px;overflow:hidden;max-width:280px;margin:0 auto 20px;}
+.res-fill{height:100%;border-radius:4px;background:var(--green);transition:width 1s cubic-bezier(.34,1.56,.64,1);}
+.next-btn{background:var(--py);color:#fff;border:none;padding:12px 30px;border-radius:7px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;}
+.next-btn:hover{background:var(--pyl);transform:translateY(-1px);}
+
+/* DIVIDER */
+hr.div{border:none;border-top:1px solid var(--bd);margin:28px 0;}
+
+/* INFO / WARN */
+.info{background:rgba(53,114,165,.08);border:1px solid rgba(53,114,165,.25);border-radius:9px;padding:14px 18px;margin:14px 0;font-size:13.5px;color:var(--mu2);line-height:1.6;}
+.info strong{color:var(--pyl);}
+.warn{background:rgba(234,179,8,.07);border:1px solid rgba(234,179,8,.25);border-radius:9px;padding:14px 18px;margin:14px 0;font-size:13.5px;color:var(--mu2);line-height:1.6;}
+.warn strong{color:var(--yellow);}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+th{background:var(--s2);padding:9px 13px;text-align:left;font-weight:700;font-size:11px;letter-spacing:.5px;color:var(--mu2);border-bottom:1px solid var(--bd);}
+td{padding:9px 13px;border-bottom:1px solid var(--bd);color:var(--mu2);font-family:'JetBrains Mono',monospace;font-size:12px;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--s2);}
+
+/* NAV BUTTONS */
+.topic-nav{display:flex;gap:10px;margin-top:28px;}
+.tnav{padding:10px 20px;border-radius:7px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;border:1px solid var(--bd);}
+.tnav.prev{background:var(--s2);color:var(--mu2);}
+.tnav.prev:hover{color:var(--txt);}
+.tnav.next{background:var(--py);color:#fff;border-color:var(--py);}
+.tnav.next:hover{background:var(--pyl);}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .sidebar{display:none;}
+  .main{margin-left:0;padding:18px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .home-stats{grid-template-columns:repeat(2,1fr);}
+  .module-grid{grid-template-columns:1fr;}
+  .opts{grid-template-columns:1fr;}
+  .t-title{font-size:28px;}
+  .home-hero h1{font-size:36px;}
+}
+
+/* FOOTER */
+.footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--bd);text-align:center;color:var(--mu);font-size:13px;}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-snake">🐍</div>
+  <div class="sp-title">Python <b>Mastery</b></div>
+  <div class="sp-sub">Complete Developer Course · 33 Topics · 330+ Problems</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="bar">
+    <div class="bar-logo">🐍 Python <b>Mastery</b></div>
+    <div class="bar-prog-wrap"><div class="bar-prog" id="topProg"></div></div>
+    <div class="bar-stat" id="topStat">0 / 330 answered</div>
+    <input class="bar-search" type="text" placeholder="Search topics…" oninput="filterSidebar(this.value)" id="searchBox">
+  </div>
+
+  <div class="layout">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main" id="mainArea"></div>
+  </div>
+  <div class="footer">Created by Prince Fiebor</div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// TOPIC DATA
+// ══════════════════════════════════════════════
+const TOPICS = [
+
+// ── SECTION 1: FUNDAMENTALS
+{id:'syntax',section:'Fundamentals',icon:'📝',title:'Python Syntax',color:'#3572A5',
+desc:'Python uses indentation instead of curly braces for code blocks. It is case-sensitive, reads top-to-bottom, and clean syntax is enforced by the language itself.',
+concepts:[
+{name:'Indentation Rules',explain:'4 spaces per indent level. Consistent indentation is mandatory.',
+code:`<span class="kw">if</span> <span class="nm">5</span> > <span class="nm">3</span>:\n    <span class="fn">print</span>(<span class="st">"Five is greater"</span>)   <span class="cm"># 4 spaces</span>\n    <span class="fn">print</span>(<span class="st">"Still inside block"</span>)\n<span class="fn">print</span>(<span class="st">"Outside block"</span>)`},
+{name:'Case Sensitivity & Keywords',explain:'Python is case-sensitive. Reserved words cannot be used as variable names.',
+code:`name = <span class="st">"alice"</span>      <span class="cm"># 3 different variables</span>\nName = <span class="st">"bob"</span>\nNAME = <span class="st">"charlie"</span>\n\n<span class="cm"># Reserved: if else for while def class return import try except</span>\n<span class="cm"># These cause SyntaxError if used as variable names`},
+{name:'Line Continuation',explain:'Use \\ to split long lines, or wrap in parentheses.',
+code:`total = <span class="nm">100</span> + <span class="nm">200</span> + \\\n        <span class="nm">300</span> + <span class="nm">400</span>    <span class="cm"># 1000\n\nresult = (<span class="nm">1</span> + <span class="nm">2</span> +\n          <span class="nm">3</span> + <span class="nm">4</span>)      </span><span class="cm"># also valid`},
+{name:'Multiple Statements',explain:'Semicolons allow multiple statements per line (but avoid for readability).',
+code:`x = <span class="nm">5</span>; y = <span class="nm">10</span>; z = x + y\n<span class="fn">print</span>(z)   <span class="cm"># 15`},
+],
+objectives:[
+{n:1,t:'Understand that Python uses <strong>4-space indentation</strong> to define code blocks — no curly braces.'},
+{n:2,t:'Know that <strong>mixing tabs and spaces</strong> causes an IndentationError.'},
+{n:3,t:'Understand Python is <strong>case-sensitive</strong>: <code>name</code>, <code>Name</code>, and <code>NAME</code> are different.'},
+{n:4,t:'Know Python\'s <strong>reserved keywords</strong> (if, else, for, while, def, class, return, etc.) cannot be used as variable names.'},
+{n:5,t:'Use <strong>backslash \\</strong> or parentheses to continue a statement over multiple lines.'},
+{n:6,t:'Know that each line is typically a <strong>single statement</strong>.'},
+{n:7,t:'Understand Python files have a <strong>.py extension</strong> and execute top-to-bottom.'},
+{n:8,t:'Know <strong>blank lines</strong> are allowed and used to separate logical sections.'},
+{n:9,t:'Understand the <strong>pass</strong> statement — a placeholder that does nothing.'},
+{n:10,t:'Know that Python\'s <strong>readability</strong> is by design — clean code is enforced by syntax rules.'},
+],
+problems:[
+{q:'What error occurs when tabs and spaces are mixed?',choices:['SyntaxError','IndentationError','TypeError','ValueError'],ans:1,exp:'Python raises IndentationError when indentation is inconsistent. Always use 4 spaces per level — never mix tabs and spaces.'},
+{q:'How many spaces is the standard Python indentation?',choices:['2','4','8','Tab only'],ans:1,exp:'PEP-8 recommends exactly 4 spaces per indentation level. This is the universal Python standard.'},
+{q:'What does this print?',code:`x = 5\ny = 10\nprint(x + y)`,choices:['5','10','15','Error'],ans:2,exp:'x=5, y=10. print(x+y) = print(15). Result: 15.'},
+{q:'Which line causes an IndentationError?',code:`if True:\n    print("a")\n  print("b")`,choices:['Line 1','Line 2','Line 3','No error'],ans:2,exp:'Line 3 uses 2 spaces but the block uses 4. Python requires consistent indentation within a block.'},
+{q:'Is Python case-sensitive?',ctx:'Given: result = 5 and Result = 10',choices:['No','Yes — result is 5','Yes — Result is 5','Both are 10'],ans:1,exp:'Python is case-sensitive. result and Result are completely different variables. print(result) = 5.'},
+{q:'What character continues a statement on the next line?',choices:['/ slash','& ampersand','\\ backslash','| pipe'],ans:2,exp:'A backslash at the end of a line tells Python the statement continues. Parentheses work too.'},
+{q:'What does this produce?',code:`x = 1; y = 2; print(x + y)`,choices:['1','2','3','Error'],ans:2,exp:'Multiple statements on one line with semicolons. x=1, y=2, print(3).'},
+{q:'Which of these is a Python reserved keyword?',choices:['total','value','class','result'],ans:2,exp:'"class" is reserved for defining classes. Using it as a variable name causes SyntaxError.'},
+{q:'What does the pass statement do?',choices:['Exits program','Skips a loop iteration','Does nothing — placeholder','Prints nothing'],ans:2,exp:'pass is a null statement — a placeholder for empty code blocks. def empty_func(): pass is valid.'},
+{q:'What does this correctly show?',code:`total = (100 +\n        200 +\n        300)\nprint(total)`,choices:['SyntaxError','600','100','IndentationError'],ans:1,exp:'Parentheses allow multi-line expressions without backslash. 100+200+300=600.'},
+]},
+
+{id:'output',section:'Fundamentals',icon:'📤',title:'Python Output',color:'#06b6d4',
+desc:'print() is Python\'s main output function. It displays any value, supports formatting with sep and end parameters, and is your primary debugging tool.',
+concepts:[
+{name:'Basic print()',explain:'Prints text, numbers, variables, or any expression.',
+code:`<span class="fn">print</span>(<span class="st">"Hello, World!"</span>)\n<span class="fn">print</span>(<span class="nm">42</span>)\nname = <span class="st">"Alice"</span>\n<span class="fn">print</span>(name)          <span class="cm"># Alice`},
+{name:'sep and end',explain:'sep changes what goes between values (default: space). end changes what follows (default: newline).',
+code:`<span class="fn">print</span>(<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>, sep=<span class="st">"-"</span>)   <span class="cm"># a-b-c</span>\n<span class="fn">print</span>(<span class="st">"Hello"</span>, end=<span class="st">" "</span>)\n<span class="fn">print</span>(<span class="st">"World"</span>)               <span class="cm"># Hello World (one line)`},
+{name:'f-strings',explain:'Embed variables and expressions directly in strings (Python 3.6+).',
+code:`name = <span class="st">"Bob"</span>; score = <span class="nm">95.5</span>\n<span class="fn">print</span>(<span class="st">f"</span>{name}<span class="st"> scored </span>{score}<span class="st">"</span>)   <span class="cm"># Bob scored 95.5</span>\n<span class="fn">print</span>(<span class="st">f"</span>{<span class="nm">2</span>**<span class="nm">10</span>}<span class="st">"</span>)                <span class="cm"># 1024 (expression!)`},
+],
+objectives:[
+{n:1,t:'Use <strong>print()</strong> to display text, numbers, and variables.'},
+{n:2,t:'Print <strong>multiple values</strong> with commas — Python adds spaces automatically.'},
+{n:3,t:'Use <strong>sep=</strong> to set a custom separator between printed values.'},
+{n:4,t:'Use <strong>end=</strong> to control what is printed after the output (default is newline).'},
+{n:5,t:'Use <strong>f-strings</strong> to embed variables and expressions inside strings.'},
+{n:6,t:'Print a blank line with <strong>print()</strong> (no arguments).'},
+{n:7,t:'Use <strong>\\n</strong> for newline and <strong>\\t</strong> for tab inside strings.'},
+{n:8,t:'Know that <strong>print() returns None</strong> — it only produces output.'},
+{n:9,t:'Use <strong>str()</strong> to convert values when concatenating with + operator.'},
+{n:10,t:'Know that <strong>print() always adds a newline</strong> unless end= is used.'},
+],
+problems:[
+{q:"What does print('a','b','c',sep='_') output?",choices:['a b c','a_b_c','abc','a-b-c'],ans:1,exp:"sep='_' puts underscore between values. 'a'+'_'+'b'+'_'+'c' = 'a_b_c'."},
+{q:'How do you print without a newline at the end?',choices:["print('x',newline=False)","print('x',end='')","print('x',nl=0)","nprint('x')"],ans:1,exp:"end='' replaces the default \\n with empty string."},
+{q:'What does this print?',code:`print("Score:", 100, "pts")`,choices:['Score:100pts','Score: 100 pts','Score:100 pts','Error'],ans:1,exp:"Comma-separated values get a space between them. Output: 'Score: 100 pts'."},
+{q:'What does print() with NO arguments do?',choices:['Error','Prints None','Prints a blank line','Does nothing'],ans:2,exp:'print() with no arguments outputs just a newline — a blank line.'},
+{q:'What does this print?',code:`name = "Bob"\nprint(f"Hello, {name}!")`,choices:['Hello, {name}!','Hello, Bob!','f"Hello, Bob!"','Error'],ans:1,exp:'f-strings replace {name} with the value. Output: Hello, Bob!'},
+{q:'What is the output?',code:`print("a", end=" ")\nprint("b", end=" ")\nprint("c")`,choices:['a b c on 3 lines','a b c on one line','abc','Error'],ans:1,exp:"end=' ' keeps output on the same line. Result: 'a b c'"},
+{q:'What does \\t inside a string produce?',choices:['Backslash t','A tab character','A newline','Error'],ans:1,exp:'\\t is the escape sequence for a horizontal tab character.'},
+{q:'What does this print?',code:`x = 5\ny = 3\nprint(x + y)`,choices:['x + y','5 + 3','8','53'],ans:2,exp:'print(x+y) evaluates 5+3=8 first, then prints 8.'},
+{q:'What error does this cause?',code:`print("Age: " + 25)`,choices:['SyntaxError','TypeError','ValueError','No error'],ans:1,exp:"Can't concatenate str and int with +. Fix: print('Age: ' + str(25)) or print('Age:', 25)."},
+{q:"What does print('He said, \\'Hello\\'') output?",choices:["He said, 'Hello'","He said, \\'Hello\\'","He said, Hello",'Error'],ans:0,exp:"\\' is an escape sequence for a single quote inside single-quoted strings. Output: He said, 'Hello'"},
+]},
+
+{id:'comments',section:'Fundamentals',icon:'💬',title:'Python Comments',color:'#64748b',
+desc:'Comments are human-readable notes that Python ignores at runtime. Good comments explain WHY, not WHAT. They are essential for maintainable code.',
+concepts:[
+{name:'Single-line Comments',explain:'# starts a comment. Everything after # on that line is ignored.',
+code:`<span class="cm"># Full line comment</span>\nx = <span class="nm">5</span>  <span class="cm"># inline comment</span>\ntax_rate = <span class="nm">0.15</span>  <span class="cm"># 15% GST rate`},
+{name:'Multi-line & Docstrings',explain:'Use multiple # lines. Triple-quoted strings serve as docstrings for functions.',
+code:`<span class="cm"># Line 1</span>\n<span class="cm"># Line 2</span>\n<span class="cm"># Line 3\n\n</span><span class="kw">def</span> <span class="fn">greet</span>(name):\n    <span class="st">"""Return a greeting for the given name."""</span>\n    <span class="kw">return</span> <span class="st">f"Hello, {name}!"</span>\n\n<span class="fn">print</span>(greet.__doc__)   <span class="cm"># Access docstring`},
+],
+objectives:[
+{n:1,t:'Write <strong>single-line comments</strong> using <code>#</code>.'},
+{n:2,t:'Write <strong>inline comments</strong> on the same line as code.'},
+{n:3,t:'Write <strong>multi-line comments</strong> using multiple # lines.'},
+{n:4,t:'Understand <strong>triple-quoted strings</strong> can act as multi-line comments.'},
+{n:5,t:'Write <strong>docstrings</strong> immediately after def/class to document them.'},
+{n:6,t:'Know commented code is <strong>completely ignored</strong> at runtime.'},
+{n:7,t:'Follow the principle: comment on <strong>WHY, not WHAT</strong>.'},
+{n:8,t:'Use comments to <strong>temporarily disable code</strong> during debugging.'},
+{n:9,t:'Access docstrings via the <strong>.__doc__</strong> attribute.'},
+{n:10,t:'Know <strong>good comments are concise</strong> — avoid obvious or redundant comments.'},
+],
+problems:[
+{q:'What symbol starts a single-line comment?',choices:['//','/*','#','--'],ans:2,exp:'# is Python\'s comment character. Everything after # on the same line is ignored by the interpreter.'},
+{q:'What happens to comments at runtime?',choices:['They raise warnings','They are completely ignored','They slow execution','They are printed'],ans:1,exp:'Comments are entirely ignored by the Python interpreter. They exist only for human readers.'},
+{q:'What does this print?',code:`x = 5  # x = 10\nprint(x)`,choices:['5','10','Error','x'],ans:0,exp:'# x = 10 is a comment — ignored. Only x = 5 executes. Output: 5.'},
+{q:'What is a docstring?',choices:['Any comment in a file','Triple-quoted string right after def/class','A comment with ##','A string named doc'],ans:1,exp:'A docstring is a triple-quoted string placed immediately after a def or class statement. It documents the function/class.'},
+{q:'How do you access a docstring?',code:`def add(a,b):\n    """Add two numbers."""\n    return a + b`,choices:['add.comment','add.__doc__','add.docstring','help.add()'],ans:1,exp:'Docstrings are stored in __doc__. print(add.__doc__) → "Add two numbers."'},
+{q:'Which is the BEST commenting practice?',choices:['Comment every line','Comment what the code does','Comment why decisions were made','Never comment'],ans:2,exp:'Best practice: explain WHY, not WHAT. Code already shows what it does — comments explain intent and decisions.'},
+{q:'Which line is a valid inline comment?',choices:['x = 5 // this is x','x = 5 /* comment */','x = 5  # the score','x = 5  <!-- score -->'],ans:2,exp:'Inline comments use # after the code. PEP-8 recommends 2 spaces before #.'},
+{q:'What does this code do?',code:`# total = price * qty\ntotal = 100`,choices:['total = price * qty','total = 100','Error','Nothing'],ans:1,exp:'The first line is commented out. Only total = 100 executes.'},
+{q:'What is the LEAST helpful comment?',choices:['# Calculate 15% tax','# Skip if connection fails','# i += 1 (increment i by 1)','# Retry 3 times on failure'],ans:2,exp:'"# i += 1 (increment i by 1)" is redundant — the code already says that. Good comments explain intent, not echo code.'},
+{q:'Can you use triple-quoted strings as block comments?',choices:['No, SyntaxError','Yes, Python ignores unassigned strings','Only at file start','Only inside functions'],ans:1,exp:'Triple-quoted strings not assigned to a variable or used as docstrings are technically string literals that Python evaluates but discards — they work as block comments.'},
+]},
+
+{id:'variables',section:'Fundamentals',icon:'📦',title:'Python Variables',color:'#f97316',
+desc:'Variables are named containers for storing data values. Python uses dynamic typing — no type declaration needed, just assign a value. Variables can change type at any time.',
+concepts:[
+{name:'Creating Variables',explain:'name = value. No var, let, or type keyword needed.',
+code:`name = <span class="st">"Alice"</span>      <span class="cm"># str</span>\nage = <span class="nm">25</span>           <span class="cm"># int</span>\nprice = <span class="nm">9.99</span>       <span class="cm"># float</span>\nis_active = <span class="kw">True</span>   <span class="cm"># bool</span>\n<span class="fn">print</span>(<span class="fn">type</span>(name))   <span class="cm"># &lt;class 'str'&gt;`},
+{name:'Multiple Assignment & Swap',explain:'Assign multiple variables at once. Python swap needs no temp variable.',
+code:`x, y, z = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>\na = b = c = <span class="nm">0</span>      <span class="cm"># all = 0\n\n</span><span class="cm"># Elegant swap</span>\nx, y = y, x\n<span class="fn">print</span>(x, y)   <span class="cm"># 2 1`},
+{name:'Global vs Local Scope',explain:'Variables inside functions are local. Use global keyword to modify a global.',
+code:`count = <span class="nm">0</span>   <span class="cm"># global</span>\n\n<span class="kw">def</span> <span class="fn">increment</span>():\n    <span class="kw">global</span> count\n    count += <span class="nm">1</span>\n\nincrement()\n<span class="fn">print</span>(count)   <span class="cm"># 1`},
+{name:'Naming Conventions',explain:'snake_case for variables, UPPER_CASE for constants.',
+code:`first_name = <span class="st">"Alice"</span>   <span class="cm"># snake_case</span>\ntotal_score = <span class="nm">100</span>\nMAX_SIZE = <span class="nm">1000</span>       <span class="cm"># constant`},
+],
+objectives:[
+{n:1,t:'Create variables with <strong>name = value</strong> — no declaration keyword needed.'},
+{n:2,t:'Understand <strong>dynamic typing</strong>: Python infers the type from the value.'},
+{n:3,t:'Assign multiple variables in one line: <code>x, y, z = 1, 2, 3</code>.'},
+{n:4,t:'Assign the same value to multiple variables: <code>a = b = c = 0</code>.'},
+{n:5,t:'Swap variables without a temp: <code>x, y = y, x</code>.'},
+{n:6,t:'Understand <strong>local scope</strong>: variables inside functions are only accessible there.'},
+{n:7,t:'Use the <strong>global</strong> keyword to modify a global variable inside a function.'},
+{n:8,t:'Use <strong>snake_case</strong> for variables and <strong>UPPER_CASE</strong> for constants (PEP-8).'},
+{n:9,t:'Delete a variable with <strong>del</strong> — accessing it after raises NameError.'},
+{n:10,t:'Use <strong>type()</strong> to check the current type of any variable.'},
+],
+problems:[
+{q:'What is the value of y after this code?',code:`x = 10\ny = x\nx = 20\nprint(y)`,choices:['20','10','None','Error'],ans:1,exp:'y = x copies the VALUE 10. Changing x later does not affect y. y stays 10.'},
+{q:'What does this print?',code:`a, b = 5, 10\na, b = b, a\nprint(a, b)`,choices:['5 10','10 5','Error','None'],ans:1,exp:'a, b = b, a swaps values. a=10, b=5.'},
+{q:'What does this output?',code:`x = y = z = 100\nprint(x + y + z)`,choices:['100','300','Error','100 100 100'],ans:1,exp:'All three = 100. 100+100+100 = 300.'},
+{q:'What is the type of x = "42"?',choices:['int','float','str','number'],ans:2,exp:"Quotes make it a string. x = '42' makes x of type str, not int."},
+{q:'What does del then accessing cause?',code:`x = 5\ndel x\nprint(x)`,choices:['Prints 5','Prints None','Prints 0','NameError'],ans:3,exp:'del removes the variable. Accessing it raises NameError: name x is not defined.'},
+{q:'Which variable name follows Python convention?',choices:['FirstName','firstName','first_name','firstname'],ans:2,exp:'PEP-8 recommends snake_case (underscores between words) for Python variables.'},
+{q:'What does this print?',code:`count = 0\ndef add():\n    count = 5\nadd()\nprint(count)`,choices:['5','0','Error','None'],ans:1,exp:'Without global keyword, count = 5 inside the function creates a LOCAL variable. Global count stays 0.'},
+{q:'How do you check a variable\'s type?',choices:['typeof(x)','x.type()','type(x)','gettype(x)'],ans:2,exp:'type() is the built-in function. type(42) returns <class \'int\'>.'},
+{q:'What does this print?',code:`x = 5\nx = x * 2\nx = x + 1\nprint(x)`,choices:['5','10','11','Error'],ans:2,exp:'5 → 5*2=10 → 10+1=11. Each assignment replaces the previous value.'},
+{q:'Which is a valid variable name?',choices:['2myvar','my-var','_myvar','my var'],ans:2,exp:'_myvar starts with underscore — valid. Names cannot start with digits, use hyphens, or contain spaces.'},
+]},
+
+{id:'datatypes',section:'Fundamentals',icon:'🏷️',title:'Python Data Types',color:'#a855f7',
+desc:'Python has many built-in data types. Understanding them prevents errors and helps you choose the right structure for your data. Use type() and isinstance() to inspect types.',
+concepts:[
+{name:'Numeric Types',explain:'int (whole), float (decimal), complex (a+bj).',
+code:`x = <span class="nm">10</span>         <span class="cm"># int</span>\ny = <span class="nm">3.14</span>       <span class="cm"># float</span>\nz = <span class="nm">2</span>+<span class="nm">3j</span>       <span class="cm"># complex</span>\n<span class="fn">print</span>(<span class="nm">10</span>/<span class="nm">3</span>)    <span class="cm"># 3.333... (float always)</span>\n<span class="fn">print</span>(<span class="nm">10</span>//<span class="nm">3</span>)   <span class="cm"># 3       (floor div)`},
+{name:'Collections',explain:'str (text), list (mutable), tuple (fixed), dict (key-value), set (unique).',
+code:`text  = <span class="st">"Python"</span>              <span class="cm"># str</span>\nmy_list = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]           <span class="cm"># list</span>\nmy_tuple= (<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>)            <span class="cm"># tuple</span>\nmy_dict = {<span class="st">"a"</span>: <span class="nm">1</span>, <span class="st">"b"</span>: <span class="nm">2</span>}    <span class="cm"># dict</span>\nmy_set  = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>}            <span class="cm"># set`},
+{name:'Bool & None',explain:'bool (True/False). None represents absence of a value.',
+code:`is_on = <span class="kw">True</span>\nresult = <span class="kw">None</span>\n<span class="fn">print</span>(<span class="fn">type</span>(<span class="kw">True</span>))   <span class="cm"># &lt;class 'bool'&gt;</span>\n<span class="fn">print</span>(<span class="fn">type</span>(<span class="kw">None</span>))   <span class="cm"># &lt;class 'NoneType'&gt;</span>\n<span class="fn">print</span>(<span class="fn">isinstance</span>(<span class="nm">5</span>, <span class="fn">int</span>))   <span class="cm"># True`},
+],
+objectives:[
+{n:1,t:'Know the <strong>numeric types</strong>: int, float, complex and their differences.'},
+{n:2,t:'Understand <strong>/ always returns float</strong> and <strong>// returns int</strong> in Python 3.'},
+{n:3,t:'Distinguish <strong>list</strong> (mutable) from <strong>tuple</strong> (immutable).'},
+{n:4,t:'Understand <strong>dict</strong> as key-value pairs.'},
+{n:5,t:'Understand <strong>set</strong> as unique, unordered values.'},
+{n:6,t:'Know <strong>bool</strong> has only True and False.'},
+{n:7,t:'Know <strong>None</strong> is Python\'s null value — type is NoneType.'},
+{n:8,t:'Use <strong>type()</strong> to inspect type and <strong>isinstance()</strong> to check.'},
+{n:9,t:'Convert between types: <strong>int(), float(), str(), list(), tuple(), set()</strong>.'},
+{n:10,t:'Know that <strong>True == 1</strong> and <strong>False == 0</strong> (bool is subclass of int).'},
+],
+problems:[
+{q:'What is the type of 3.0?',choices:['int','float','str','number'],ans:1,exp:'3.0 has a decimal point → float, even though the value is a whole number.'},
+{q:'What does 10 / 2 return in Python 3?',choices:['5 (int)','5.0 (float)','Error','2'],ans:1,exp:'/ ALWAYS returns float in Python 3. 10/2 = 5.0, not 5.'},
+{q:'Which type is IMMUTABLE?',choices:['list','dict','tuple','set'],ans:2,exp:'Tuples are immutable — cannot be changed after creation. Lists are mutable.'},
+{q:'What does type(None) return?',choices:["<class 'bool'>","<class 'null'>","<class 'NoneType'>","<class 'None'>"],ans:2,exp:'None is type NoneType. Not null or None.'},
+{q:'What is len({1,2,3,2,1})?',choices:['5','4','3','Error'],ans:2,exp:'Sets remove duplicates. {1,2,3,2,1} → {1,2,3}. len = 3.'},
+{q:'What does isinstance(3.14, float) return?',choices:['True','False','Error','3.14'],ans:0,exp:'3.14 is indeed a float → isinstance returns True.'},
+{q:'What is True + True?',choices:['True','TrueTrue','2','Error'],ans:2,exp:'bool is a subclass of int. True=1, False=0. True+True = 1+1 = 2.'},
+{q:'How do you convert "42" to int?',choices:["str(42)","int('42')","float('42')","number('42')"],ans:1,exp:"int() converts a string to integer. int('42') → 42."},
+{q:'What does 7 // 2 return?',choices:['3.5','3','4','Error'],ans:1,exp:'// is floor division — rounds DOWN to nearest int. 7//2 = 3.'},
+{q:'Which is a mapping type?',choices:['list','tuple','set','dict'],ans:3,exp:'dict is the mapping type — maps keys to values. list/tuple are sequences, set is a set type.'},
+]},
+
+// ── SECTION 2: NUMBERS & STRINGS
+{id:'numbers',section:'Numbers & Strings',icon:'🔢',title:'Python Numbers',color:'#22c55e',
+desc:'Python numbers include int (unlimited size!), float (decimal), and complex. Arithmetic operators and the math module cover all mathematical needs.',
+concepts:[
+{name:'Arithmetic Operators',explain:'All standard math operations plus ** (power) and % (modulus).',
+code:`<span class="fn">print</span>(<span class="nm">10</span> + <span class="nm">3</span>)    <span class="cm"># 13</span>\n<span class="fn">print</span>(<span class="nm">10</span> - <span class="nm">3</span>)    <span class="cm"># 7</span>\n<span class="fn">print</span>(<span class="nm">10</span> * <span class="nm">3</span>)    <span class="cm"># 30</span>\n<span class="fn">print</span>(<span class="nm">10</span> / <span class="nm">3</span>)    <span class="cm"># 3.333...</span>\n<span class="fn">print</span>(<span class="nm">10</span> // <span class="nm">3</span>)   <span class="cm"># 3  (floor)</span>\n<span class="fn">print</span>(<span class="nm">10</span> % <span class="nm">3</span>)    <span class="cm"># 1  (remainder)</span>\n<span class="fn">print</span>(<span class="nm">10</span> ** <span class="nm">3</span>)   <span class="cm"># 1000 (power)`},
+{name:'Math Module',explain:'Import math for sqrt, ceil, floor, log, pi, e, trig functions.',
+code:`<span class="kw">import</span> math\n<span class="fn">print</span>(math.sqrt(<span class="nm">16</span>))      <span class="cm"># 4.0</span>\n<span class="fn">print</span>(math.floor(<span class="nm">3.7</span>))   <span class="cm"># 3</span>\n<span class="fn">print</span>(math.ceil(<span class="nm">3.2</span>))    <span class="cm"># 4</span>\n<span class="fn">print</span>(math.pi)             <span class="cm"># 3.14159...</span>\n<span class="fn">print</span>(<span class="fn">abs</span>(-<span class="nm">7</span>))             <span class="cm"># 7</span>\n<span class="fn">print</span>(<span class="fn">round</span>(<span class="nm">3.567</span>, <span class="nm">2</span>))    <span class="cm"># 3.57`},
+],
+objectives:[
+{n:1,t:'Know all arithmetic operators: <strong>+, -, *, /, //, %, **</strong>.'},
+{n:2,t:'Understand <strong>Python integers have unlimited precision</strong> — no overflow.'},
+{n:3,t:'Know the <strong>float precision quirk</strong>: 0.1 + 0.2 ≠ 0.3 exactly.'},
+{n:4,t:'Use <strong>round()</strong> to control decimal places.'},
+{n:5,t:'Use <strong>abs()</strong>, <strong>max()</strong>, <strong>min()</strong>, <strong>sum()</strong>.'},
+{n:6,t:'Use <strong>import math</strong> for sqrt, ceil, floor, log, factorial, gcd.'},
+{n:7,t:'Know operator precedence: <strong>** > * / // % > + -</strong>.'},
+{n:8,t:'Use <strong>augmented assignment</strong>: +=, -=, *=, /=, //=, **=, %=.'},
+{n:9,t:'Convert between numeric types with <strong>int()</strong> and <strong>float()</strong>.'},
+{n:10,t:'Use <strong>random module</strong> for random numbers.'},
+],
+problems:[
+{q:'What is 17 % 5?',choices:['3','2','4','3.4'],ans:1,exp:'% is modulus (remainder). 17÷5 = 3 remainder 2. So 17 % 5 = 2.'},
+{q:'What does 2 ** 8 equal?',choices:['16','64','256','512'],ans:2,exp:'** is power/exponentiation. 2^8 = 256.'},
+{q:'What does round(3.14159, 2) return?',choices:['3','3.1','3.14','3.15'],ans:2,exp:'round(n, decimals) rounds to that many decimal places. round(3.14159, 2) = 3.14.'},
+{q:'What is 0.1 + 0.2 == 0.3?',choices:['True','False','Error','0.3'],ans:1,exp:'Float precision: 0.1+0.2 = 0.30000000000000004. Not exactly 0.3! Use round() or decimal module.'},
+{q:'What does abs(-7) return?',choices:['-7','7','0','Error'],ans:1,exp:'abs() returns the absolute value. abs(-7) = 7.'},
+{q:'What is 10 // 3?',choices:['3.33','3','4','3.0'],ans:1,exp:'// is floor division — divides and rounds DOWN. 10//3 = 3 (int).'},
+{q:'What does math.sqrt(25) return?',choices:['5','5.0','25','2.5'],ans:1,exp:'math.sqrt() always returns float. math.sqrt(25) = 5.0.'},
+{q:'What is the result of 2 + 3 * 4?',choices:['20','14','24','Error'],ans:1,exp:'Multiplication before addition (PEMDAS). 3*4=12, then 2+12=14.'},
+{q:'What does x **= 2 mean?',code:`x = 10`,choices:['x = 10 ** 2 = 100','x = 10 * 2 = 20','x = 10 + 2 = 12','x = 12'],ans:0,exp:'x **= 2 is shorthand for x = x ** 2. So x = 10**2 = 100.'},
+{q:'Which function gives random int between 1 and 6?',choices:['random.number(1,6)','random.randint(1,6)','random.int(1,6)','random.choice(6)'],ans:1,exp:'random.randint(a,b) returns random integer between a and b inclusive. randint(1,6) = dice roll.'},
+]},
+
+{id:'casting',section:'Numbers & Strings',icon:'🔄',title:'Python Casting',color:'#06b6d4',
+desc:'Type casting converts values from one type to another. Critical for working with user input (always a string!), file data, and APIs.',
+concepts:[
+{name:'Explicit Casting',explain:'int(), float(), str(), bool() convert between types.',
+code:`x = <span class="fn">int</span>(<span class="nm">3.9</span>)        <span class="cm"># 3  (truncates!)</span>\ny = <span class="fn">float</span>(<span class="nm">5</span>)         <span class="cm"># 5.0</span>\nz = <span class="fn">str</span>(<span class="nm">100</span>)         <span class="cm"># "100"</span>\nb = <span class="fn">bool</span>(<span class="nm">0</span>)           <span class="cm"># False\n\n</span><span class="cm"># input() ALWAYS returns str!</span>\nage = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Age: "</span>))`},
+{name:'Safe Casting with try/except',explain:'Invalid casts raise ValueError. Use try/except for safety.',
+code:`<span class="kw">try</span>:\n    x = <span class="fn">int</span>(<span class="st">"abc"</span>)\n<span class="kw">except</span> <span class="cls">ValueError</span>:\n    <span class="fn">print</span>(<span class="st">"Not a valid number"</span>)\n\n<span class="cm"># Implicit: Python auto-promotes</span>\nresult = <span class="nm">3</span> + <span class="nm">1.5</span>   <span class="cm"># 4.5 (float)`},
+],
+objectives:[
+{n:1,t:'Use <strong>int()</strong> to convert — it truncates (does not round) floats.'},
+{n:2,t:'Use <strong>float()</strong> to convert integers and numeric strings.'},
+{n:3,t:'Use <strong>str()</strong> to convert any value to its string representation.'},
+{n:4,t:'Know that <strong>input() always returns str</strong> — always cast for math.'},
+{n:5,t:'Know <strong>falsy values</strong> for bool(): 0, 0.0, "", [], {}, (), None.'},
+{n:6,t:'Understand <strong>invalid casts raise ValueError</strong>.'},
+{n:7,t:'Use <strong>list(), tuple(), set()</strong> to convert collections.'},
+{n:8,t:'Know int() <strong>truncates toward zero</strong>: int(-3.7) = -3.'},
+{n:9,t:'Understand <strong>implicit casting</strong>: int + float → float automatically.'},
+{n:10,t:'Use <strong>try/except</strong> around casts that may fail.'},
+],
+problems:[
+{q:'What does int(3.9) return?',choices:['4 (rounds up)','3 (truncates)','3.9','Error'],ans:1,exp:'int() truncates — removes decimal. int(3.9) = 3, int(3.1) = 3.'},
+{q:'What does input() always return?',choices:['int','float','str','depends on input'],ans:2,exp:'input() ALWAYS returns a string. You must cast: int(input("Enter: ")).'},
+{q:'What happens with int("hello")?',choices:['Returns 0','Returns None','ValueError','SyntaxError'],ans:2,exp:'"hello" cannot be an int — Python raises ValueError.'},
+{q:'What type is 3 + 2.0?',choices:['int','float','str','complex'],ans:1,exp:'int + float = float (Python promotes). 3 + 2.0 = 5.0.'},
+{q:'What does bool(0) return?',choices:['True','False','0','Error'],ans:1,exp:'0 is falsy. bool(0) = False.'},
+{q:'What does str(100) return?',choices:['100 (int)',"'100' (str)",'Error','100.0'],ans:1,exp:"str() converts to string. str(100) = '100'."},
+{q:'What does int(-3.7) return?',choices:['-3','-4','3','Error'],ans:0,exp:'int() truncates TOWARD ZERO. int(-3.7) = -3 (not -4).'},
+{q:'Which converts list to tuple?',choices:['tuple([1,2,3])','list((1,2,3))','set([1,2,3])','convert([1,2,3])'],ans:0,exp:'tuple([1,2,3]) → (1,2,3). Use tuple() constructor.'},
+{q:'What does list("abc") return?',choices:["['abc']","['a','b','c']","Error","('a','b','c')"],ans:1,exp:"list() on a string gives individual characters: ['a','b','c']."},
+{q:'What does this safely do?',code:`try:\n    age = int(input("Age: "))\nexcept ValueError:\n    age = 0`,choices:['Always sets age to 0','Sets age to int or 0 if invalid','Ignores input','Raises error'],ans:1,exp:'Try converts input to int. If invalid (ValueError), defaults to 0.'},
+]},
+
+{id:'strings',section:'Numbers & Strings',icon:'📄',title:'Python Strings',color:'#22c55e',
+desc:'Strings are immutable sequences of characters. Python strings have 40+ built-in methods. Mastering strings is essential — you\'ll use them in every program.',
+concepts:[
+{name:'Indexing & Slicing',explain:'0-indexed. Negative indexes from end. [start:stop:step] for slices.',
+code:`s = <span class="st">"Python"</span>\n<span class="fn">print</span>(s[<span class="nm">0</span>])     <span class="cm"># P</span>\n<span class="fn">print</span>(s[-<span class="nm">1</span>])    <span class="cm"># n</span>\n<span class="fn">print</span>(s[<span class="nm">1</span>:<span class="nm">4</span>])   <span class="cm"># yth</span>\n<span class="fn">print</span>(s[::<span class="nm">-1</span>])  <span class="cm"># nohtyP (reversed)`},
+{name:'Essential Methods',explain:'Strings are immutable — methods return NEW strings.',
+code:`s = <span class="st">"  Hello, World!  "</span>\n<span class="fn">print</span>(s.upper())       <span class="cm"># HELLO, WORLD!</span>\n<span class="fn">print</span>(s.strip())       <span class="cm"># Hello, World!</span>\n<span class="fn">print</span>(s.replace(<span class="st">"World"</span>,<span class="st">"Python"</span>))\n<span class="fn">print</span>(s.split(<span class="st">","</span>))    <span class="cm"># ['  Hello', ' World!  ']</span>\n<span class="fn">print</span>(s.find(<span class="st">"World"</span>)) <span class="cm"># 9`},
+{name:'f-string Formatting',explain:'Embed variables and format numbers inside f-strings.',
+code:`name = <span class="st">"Alice"</span>; score = <span class="nm">95.678</span>\n<span class="fn">print</span>(<span class="st">f"{name} scored {score:.2f}%"</span>)   <span class="cm"># 95.68%</span>\n<span class="fn">print</span>(<span class="st">f"{1000000:,}"</span>)                  <span class="cm"># 1,000,000</span>\n<span class="fn">print</span>(<span class="st">f"{'hi':>10}"</span>)                   <span class="cm"># right align</span>\n<span class="fn">print</span>(<span class="st">f"{0.875:.1%}"</span>)                  <span class="cm"># 87.5%`},
+],
+objectives:[
+{n:1,t:'Access characters using <strong>positive [n]</strong> and <strong>negative [-n]</strong> indexing.'},
+{n:2,t:'Use <strong>slicing [start:stop:step]</strong> to extract substrings.'},
+{n:3,t:'Reverse a string with <strong>[::-1]</strong>.'},
+{n:4,t:'Use key methods: <strong>upper(), lower(), strip(), split(), replace(), find(), count()</strong>.'},
+{n:5,t:'Use <strong>f-strings</strong> for embedding variables in strings.'},
+{n:6,t:'Use <strong>in</strong> operator to check if substring exists.'},
+{n:7,t:'Use <strong>join()</strong> to concatenate a list of strings.'},
+{n:8,t:'Know strings are <strong>immutable</strong> — methods return new strings.'},
+{n:9,t:'Use <strong>startswith()</strong> and <strong>endswith()</strong>.'},
+{n:10,t:'Use <strong>isdigit(), isalpha(), isalnum()</strong> to validate content.'},
+],
+problems:[
+{q:"What does 'Python'[-1] return?",choices:['P','y','n','Error'],ans:2,exp:"Index -1 = last character. 'Python'[-1] = 'n'."},
+{q:"What does 'Hello World'.split() return?",choices:["['HelloWorld']","['Hello','World']","'Hello World'",'Error'],ans:1,exp:"split() with no args splits on whitespace: ['Hello','World']."},
+{q:'What does this print?',code:`s = "Python"\nprint(s[1:4])`,choices:['Pyt','yth','ython','tho'],ans:1,exp:"[1:4] = indices 1,2,3 (not 4). 'Python'[1:4] = 'yth'."},
+{q:"What does '  hello  '.strip() return?",choices:["'  hello  '","'hello'","'hello  '",'Error'],ans:1,exp:"strip() removes leading and trailing whitespace → 'hello'."},
+{q:"What does 'hello' in 'say hello world' return?",choices:['True','False','hello','Error'],ans:0,exp:"'in' checks substring. 'hello' IS in that string → True."},
+{q:"What does '-'.join(['a','b','c']) return?",choices:['a-b-c',"['a','b','c']",'abc','Error'],ans:0,exp:"join() concatenates list items with the separator. Result: 'a-b-c'."},
+{q:"What does 'Python'.upper() return?",choices:['python','PYTHON','Python','Error'],ans:1,exp:"upper() converts all to uppercase → 'PYTHON'."},
+{q:"What does 'hello world'.replace('world','Python') return?",choices:['hello world','hello Python','Python world','Error'],ans:1,exp:"replace(old, new) replaces all occurrences → 'hello Python'."},
+{q:"What does len('Hello') return?",choices:['4','5','6','Error'],ans:1,exp:"len() counts characters. H-e-l-l-o = 5 characters."},
+{q:"What does 'abc'[::-1] return?",choices:['abc','cba','bac','Error'],ans:1,exp:"[::-1] reverses the string → 'cba'."},
+]},
+
+{id:'booleans',section:'Numbers & Strings',icon:'✅',title:'Python Booleans',color:'#22c55e',
+desc:'Booleans represent truth values: True or False. Everything in Python has a boolean interpretation. Understanding truthiness is fundamental to writing correct conditions.',
+concepts:[
+{name:'Boolean Operators',explain:'and, or, not combine boolean expressions.',
+code:`<span class="fn">print</span>(<span class="kw">True</span> <span class="kw">and</span> <span class="kw">False</span>)   <span class="cm"># False</span>\n<span class="fn">print</span>(<span class="kw">True</span> <span class="kw">or</span> <span class="kw">False</span>)    <span class="cm"># True</span>\n<span class="fn">print</span>(<span class="kw">not</span> <span class="kw">True</span>)          <span class="cm"># False`},
+{name:'Truthy & Falsy',explain:'KNOW these falsy values: 0, 0.0, "", [], {}, (), None. Everything else = truthy.',
+code:`<span class="fn">print</span>(<span class="fn">bool</span>(<span class="nm">0</span>))      <span class="cm"># False</span>\n<span class="fn">print</span>(<span class="fn">bool</span>(<span class="st">""</span>))     <span class="cm"># False</span>\n<span class="fn">print</span>(<span class="fn">bool</span>([]))     <span class="cm"># False</span>\n<span class="fn">print</span>(<span class="fn">bool</span>(<span class="kw">None</span>))  <span class="cm"># False</span>\n<span class="fn">print</span>(<span class="fn">bool</span>(<span class="nm">42</span>))    <span class="cm"># True</span>\n\nname = <span class="st">""</span> <span class="kw">or</span> <span class="st">"Guest"</span>  <span class="cm"># "Guest" (default pattern)`},
+],
+objectives:[
+{n:1,t:'Know the two boolean literals: <strong>True</strong> and <strong>False</strong> (capital T and F).'},
+{n:2,t:'Use <strong>and, or, not</strong> to combine boolean expressions.'},
+{n:3,t:'Memorize all <strong>falsy values</strong>: 0, 0.0, "", [], {}, (), set(), None.'},
+{n:4,t:'Know <strong>everything else is truthy</strong>.'},
+{n:5,t:'Understand <strong>short-circuit evaluation</strong>: and stops at first False, or stops at first True.'},
+{n:6,t:'Know <strong>operator precedence</strong>: not > and > or.'},
+{n:7,t:'Know <strong>bool is a subclass of int</strong>: True==1, False==0.'},
+{n:8,t:'Use <strong>bool()</strong> to convert any value.'},
+{n:9,t:'Use comparison operators to produce booleans: <strong>==, !=, <, >, <=, >=</strong>.'},
+{n:10,t:'Use the <strong>"or" default pattern</strong>: <code>x = value or default</code>.'},
+],
+problems:[
+{q:'What does True and False evaluate to?',choices:['True','False','Error','None'],ans:1,exp:"'and' requires both True. True and False → False."},
+{q:'What does bool([]) return?',choices:['True','False','[]','Error'],ans:1,exp:'Empty list is falsy. bool([]) = False. Even [0] is truthy!'},
+{q:'What is True + True + False?',choices:['True','False','2','Error'],ans:2,exp:'bool is subclass of int. True=1, False=0. 1+1+0 = 2.'},
+{q:"What does '' or 'Guest' return?",choices:["True","''","'Guest'","GuestGuest"],ans:2,exp:"'' is falsy, so 'or' moves to next value. 'Guest' is truthy → returns 'Guest'. Default value pattern."},
+{q:'What does not True or False evaluate to?',choices:['True','False','None','Error'],ans:1,exp:'not has highest precedence: not True = False. False or False = False.'},
+{q:'What does this print?',code:`x = 0\nif x:\n    print("yes")\nelse:\n    print("no")`,choices:['yes','no','0','Error'],ans:1,exp:'0 is falsy → if condition is False → else runs → "no".'},
+{q:'What does False and 1/0 return?',choices:['False','ZeroDivisionError','True','Error'],ans:0,exp:'Short-circuit: "and" stops at first False. 1/0 is never evaluated. Returns False safely.'},
+{q:'Which comparison is True?',choices:["5 == '5'","5 != 5","5 >= 5","5 < 5"],ans:2,exp:'5 >= 5 means "greater than OR equal to". 5 equals 5 → True.'},
+{q:"What does bool('False') return?",choices:['False','True','Error','None'],ans:1,exp:"Any non-empty string is truthy! 'False' has characters → bool('False') = True."},
+{q:'What does not not True evaluate to?',choices:['True','False','Error','None'],ans:0,exp:'not not True: first not gives False, second not gives True back.'},
+]},
+
+{id:'operators',section:'Numbers & Strings',icon:'⚙️',title:'Python Operators',color:'#f97316',
+desc:'Python has 7 categories of operators. Mastering them — especially identity (is) vs equality (==) and membership (in) — is fundamental to writing correct Python code.',
+concepts:[
+{name:'Comparison & Logical',explain:'Comparison returns bool. Combine with and/or/not.',
+code:`<span class="fn">print</span>(<span class="nm">5</span> == <span class="nm">5</span>)    <span class="cm"># True</span>\n<span class="fn">print</span>(<span class="nm">5</span> != <span class="nm">3</span>)    <span class="cm"># True</span>\n<span class="fn">print</span>(<span class="nm">5</span> > <span class="nm">3</span>)     <span class="cm"># True</span>\n<span class="fn">print</span>(<span class="nm">5</span> >= <span class="nm">5</span>)    <span class="cm"># True</span>\n<span class="cm"># Chained comparison!</span>\n<span class="fn">print</span>(<span class="nm">1</span> < <span class="nm">5</span> < <span class="nm">10</span>) <span class="cm"># True (Python supports this!)`},
+{name:'Identity & Membership',explain:'is checks same object in memory. in checks membership.',
+code:`a = [<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>]; b = a; c = [<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>]\n<span class="fn">print</span>(a == c)    <span class="cm"># True  (same values)</span>\n<span class="fn">print</span>(a <span class="kw">is</span> c)   <span class="cm"># False (different objects)</span>\n<span class="fn">print</span>(a <span class="kw">is</span> b)   <span class="cm"># True  (same object)\n\n</span><span class="fn">print</span>(<span class="nm">3</span> <span class="kw">in</span> [<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>])       <span class="cm"># True</span>\n<span class="fn">print</span>(<span class="st">"py"</span> <span class="kw">in</span> <span class="st">"python"</span>)   <span class="cm"># True`},
+],
+objectives:[
+{n:1,t:'Master all <strong>arithmetic operators</strong>: +, -, *, /, //, %, **.'},
+{n:2,t:'Use <strong>augmented assignment</strong>: +=, -=, *=, /=, //=, **=, %=.'},
+{n:3,t:'Use <strong>comparison operators</strong>: ==, !=, <, >, <=, >=.'},
+{n:4,t:'Distinguish <strong>= (assignment)</strong> from <strong>== (comparison)</strong>.'},
+{n:5,t:'Understand <strong>is vs ==</strong>: is checks object identity, == checks value equality.'},
+{n:6,t:'Use <strong>in and not in</strong> for membership testing.'},
+{n:7,t:'Use <strong>chained comparisons</strong>: 1 < x < 10 works in Python!'},
+{n:8,t:'Know <strong>bitwise operators</strong>: & (AND), | (OR), ^ (XOR), ~ (NOT), <<, >>.'},
+{n:9,t:'Understand <strong>logical operator precedence</strong>: not > and > or.'},
+{n:10,t:'Know the <strong>walrus operator :=</strong> (Python 3.8+) for assign-and-test.'},
+],
+problems:[
+{q:'What is the difference between == and is?',choices:["They're identical","== checks value, is checks identity","== checks identity, is checks value","No difference for numbers"],ans:1,exp:'== checks if values are EQUAL. is checks if they are THE SAME OBJECT in memory.'},
+{q:'What does 5 not in [1,2,3,4] return?',choices:['True','False','Error','None'],ans:0,exp:'5 is not in [1,2,3,4] → True.'},
+{q:'What does print(1 < 7 < 10) output?',choices:['True','False','Error','TypeError'],ans:0,exp:'Chained comparison: 1<7 is True AND 7<10 is True → True.'},
+{q:'What does x := 5 do?',choices:['Compares x to 5','Assigns 5 to x AND returns 5','SyntaxError','Deletes x'],ans:1,exp:"Walrus operator := assigns AND returns. Useful in while (n := int(input())) != 0:."},
+{q:'What is 5 & 3?',choices:['8','1','15','2'],ans:1,exp:'Bitwise AND. 5=101, 3=011. 101 & 011 = 001 = 1.'},
+{q:'What does this print?',code:`x = 10\nx //= 3\nprint(x)`,choices:['3.33','3','4','10'],ans:1,exp:'//= is augmented floor division. 10//3=3. x=3.'},
+{q:'Which correctly checks equality?',choices:['if x = 5:','if x == 5:','if x is 5:','if x eq 5:'],ans:1,exp:'== is equality comparison. Single = is assignment — SyntaxError in if statement.'},
+{q:'What does a = [1,2,3]; b = a; print(a is b) output?',choices:['True','False','[1,2,3]','Error'],ans:0,exp:'b = a makes b point to the SAME list object. a is b → True.'},
+{q:'What does 1 << 3 equal?',choices:['3','6','8','4'],ans:2,exp:'<< is left bit-shift. 1 << 3 = 1 × 2³ = 8.'},
+{q:'What does 5 not in "Python" return?',choices:['True','False','Error','None'],ans:0,exp:'"5" (digit 5) is not a character in "Python". 5 (int) not in "Python" would actually raise TypeError. Assuming string "5" not in "Python" → True.'},
+]},
+
+// ── SECTION 3: COLLECTIONS
+{id:'lists',section:'Collections',icon:'📋',title:'Python Lists',color:'#3572A5',
+desc:'Lists are Python\'s most used collection — ordered, mutable sequences holding any mix of types. Master lists and you can solve 80% of programming problems.',
+concepts:[
+{name:'Creating & Accessing',explain:'Square brackets, 0-indexed, negative index, slicing.',
+code:`fruits = [<span class="st">"apple"</span>, <span class="st">"banana"</span>, <span class="st">"cherry"</span>]\n<span class="fn">print</span>(fruits[<span class="nm">0</span>])    <span class="cm"># apple</span>\n<span class="fn">print</span>(fruits[-<span class="nm">1</span>])   <span class="cm"># cherry</span>\n<span class="fn">print</span>(fruits[<span class="nm">1</span>:<span class="nm">3</span>])  <span class="cm"># ['banana','cherry']</span>\nmixed = [<span class="nm">1</span>, <span class="st">"hi"</span>, <span class="kw">True</span>, [<span class="nm">1</span>,<span class="nm">2</span>]]  <span class="cm"># mixed types OK`},
+{name:'List Methods',explain:'append, insert, remove, pop, sort, reverse, count, index.',
+code:`nums = [<span class="nm">3</span>, <span class="nm">1</span>, <span class="nm">4</span>, <span class="nm">1</span>, <span class="nm">5</span>]\nnums.append(<span class="nm">9</span>)       <span class="cm"># add to end</span>\nnums.insert(<span class="nm">0</span>, <span class="nm">0</span>)    <span class="cm"># insert at index</span>\nnums.remove(<span class="nm">1</span>)       <span class="cm"># remove first 1</span>\nv = nums.pop()        <span class="cm"># remove & return last</span>\nnums.sort()           <span class="cm"># sort in place</span>\n<span class="fn">print</span>(nums.count(<span class="nm">1</span>)) <span class="cm"># count occurrences`},
+{name:'List Comprehension',explain:'Build lists in one line — a Python superpower!',
+code:`squares = [x**<span class="nm">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>,<span class="nm">6</span>)]\n<span class="fn">print</span>(squares)   <span class="cm"># [1,4,9,16,25]</span>\n\nevens = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">10</span>) <span class="kw">if</span> x%<span class="nm">2</span>==<span class="nm">0</span>]\n<span class="fn">print</span>(evens)     <span class="cm"># [0,2,4,6,8]`},
+],
+objectives:[
+{n:1,t:'Create lists with <strong>square brackets</strong> and access by index.'},
+{n:2,t:'Use <strong>negative indexing</strong> and <strong>slicing</strong>.'},
+{n:3,t:'Add with <strong>append()</strong> (end) and <strong>insert(pos,val)</strong>.'},
+{n:4,t:'Remove with <strong>remove(val)</strong> (by value) and <strong>pop(idx)</strong> (by index, returns item).'},
+{n:5,t:'Sort with <strong>sort()</strong> (in-place) and <strong>sorted()</strong> (returns new list).'},
+{n:6,t:'Use <strong>len(), count(), index()</strong>.'},
+{n:7,t:'Test membership with <strong>in</strong> operator.'},
+{n:8,t:'Write <strong>list comprehensions</strong>: [expr for x in iterable if condition].'},
+{n:9,t:'Understand <strong>shallow copy</strong>: b = a.copy() vs b = a (reference!).'},
+{n:10,t:'Use <strong>extend()</strong> to merge lists.'},
+],
+problems:[
+{q:'What does .append() do?',choices:['Adds to front','Adds to end','Removes from end','Adds at position'],ans:1,exp:'append() adds ONE element to the END. insert(0, x) adds to front.'},
+{q:'What does nums[1:4] return for [1,2,3,4,5]?',choices:['[1,2,3]','[2,3,4]','[2,3,4,5]','[1,2,3,4]'],ans:1,exp:'[1:4] = indices 1,2,3 (NOT 4). Elements: 2,3,4.'},
+{q:'What does .pop() return?',choices:['Removes and returns last item','Removes first item','Returns length','Removes all'],ans:0,exp:'pop() removes AND returns the last element (or element at given index).'},
+{q:'What does [x**2 for x in range(1,5)] produce?',choices:['[1,4,9,16]','[1,2,3,4]','[0,1,4,9]','[2,4,6,8]'],ans:0,exp:'range(1,5)=1,2,3,4. x**2: 1,4,9,16.'},
+{q:'What is the difference between a=b and a=b.copy()?',choices:['No difference','a=b copies, a=b.copy() references','a=b is reference, a=b.copy() is independent copy','a=b.copy() is slower'],ans:2,exp:'a = b makes a point to SAME list. Changes to one affect the other. a = b.copy() creates an independent copy.'},
+{q:'How do you remove the first occurrence of value 3?',choices:['list.delete(3)','list.remove(3)','list.pop(3)','del list[3]'],ans:1,exp:'remove(value) removes FIRST occurrence of that value.'},
+{q:'What does sorted([3,1,4,1,5]) return?',choices:['[5,4,3,1,1]','[1,1,3,4,5]','None','Error'],ans:1,exp:'sorted() returns NEW sorted list. Original unchanged. sort() modifies in-place.'},
+{q:'What does [1,2]+[3,4] produce?',choices:['[1,2,3,4]','Error','[4,6]','[[1,2],[3,4]]'],ans:0,exp:'+ concatenates lists: [1,2,3,4].'},
+{q:'What does x.insert(1,99) do to [1,2,3]?',choices:['[99,1,2,3]','[1,99,2,3]','[1,2,99,3]','[1,2,3,99]'],ans:1,exp:'insert(1,99) inserts 99 at index 1, shifting others right: [1,99,2,3].'},
+{q:'What does [x for x in range(5) if x%2==0] produce?',choices:['[0,2,4]','[1,3]','[0,1,2,3,4]','[2,4]'],ans:0,exp:'Filters for even numbers in 0-4: [0,2,4].'},
+]},
+
+{id:'tuples',section:'Collections',icon:'🔒',title:'Python Tuples',color:'#a855f7',
+desc:'Tuples are like lists but immutable — once created, they cannot change. They signal "this data should not change", are faster than lists, and can be used as dictionary keys.',
+concepts:[
+{name:'Creating Tuples',explain:'Use () or just commas. Single-item needs trailing comma!',
+code:`t1 = (<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>)\nt2 = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>           <span class="cm"># also tuple!</span>\nt3 = (<span class="st">"only"</span>,)           <span class="cm"># single item — need comma!</span>\n\n<span class="fn">print</span>(<span class="fn">type</span>((<span class="st">"x"</span>,)))    <span class="cm"># tuple</span>\n<span class="fn">print</span>(<span class="fn">type</span>((<span class="st">"x"</span>)))     <span class="cm"># str — NOT a tuple!`},
+{name:'Unpacking',explain:'Unpack tuples into variables — very common in Python.',
+code:`point = (<span class="nm">3</span>, <span class="nm">7</span>)\nx, y = point\n<span class="fn">print</span>(x, y)   <span class="cm"># 3 7</span>\n\nfirst, *rest = (<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>)\n<span class="fn">print</span>(first)  <span class="cm"># 1</span>\n<span class="fn">print</span>(rest)   <span class="cm"># [2, 3, 4]`},
+],
+objectives:[
+{n:1,t:'Create tuples with <strong>parentheses</strong> or just commas.'},
+{n:2,t:'Know <strong>single-item tuple</strong> requires trailing comma: <code>(item,)</code>.'},
+{n:3,t:'Understand tuples are <strong>immutable</strong>.'},
+{n:4,t:'Access with <strong>indexing and slicing</strong> same as lists.'},
+{n:5,t:'Use <strong>tuple unpacking</strong> to assign multiple variables.'},
+{n:6,t:'Use <strong>extended unpacking</strong> with *: <code>first, *rest = tuple</code>.'},
+{n:7,t:'Tuples are <strong>hashable</strong> and can be used as dictionary keys.'},
+{n:8,t:'Tuples are <strong>faster than lists</strong> for iteration.'},
+{n:9,t:'Tuples have only 2 methods: <strong>count()</strong> and <strong>index()</strong>.'},
+{n:10,t:'Convert with <strong>list()</strong> and <strong>tuple()</strong>.'},
+],
+problems:[
+{q:'What is the type of (42,)?',choices:['int','str','tuple','list'],ans:2,exp:'Trailing comma makes it a tuple! (42) without comma is just integer 42.'},
+{q:'What happens when you try to modify a tuple?',code:`t = (1,2,3)\nt[0] = 10`,choices:['(10,2,3)','TypeError','No error','SyntaxError'],ans:1,exp:'Tuples are immutable → TypeError: tuple object does not support item assignment.'},
+{q:'What does *rest capture?',code:`t = (10,20,30,40)\nx,y,*rest = t\nprint(rest)`,choices:['[10,20]','[30,40]','(30,40)','Error'],ans:1,exp:'x=10, y=20, *rest captures remaining as LIST: [30,40].'},
+{q:'Can tuples be dict keys?',choices:['No, never','Yes, they are hashable','Only single-element','Only strings can'],ans:1,exp:'Tuples are immutable and hashable → valid dict keys. Lists are mutable and unhashable → cannot be keys.'},
+{q:'What does tuple([1,2,3]) return?',choices:['Error','(1,2,3)','[1,2,3]','{1,2,3}'],ans:1,exp:'tuple() converts any iterable to a tuple: (1,2,3).'},
+{q:'How many methods does a tuple have?',choices:['0','2','5','Same as list'],ans:1,exp:'Only count() and index(). Tuples have very few methods because they are immutable.'},
+{q:'What is the output?',code:`a, b = (5, 10)\nprint(a + b)`,choices:['5','10','15','(5,10)'],ans:2,exp:'Unpacking: a=5, b=10. 5+10=15.'},
+{q:'What does (1,2,3).count(2) return?',choices:['0','1','2','3'],ans:1,exp:'count() returns occurrences of value. 2 appears once in (1,2,3) → 1.'},
+{q:'Which is a valid tuple containing a mutable element?',choices:['t=(1,2,[3,4])','t=[1,2,(3,4)]','t=frozenset([1,2])','t=(1,2,{3})'],ans:0,exp:'Tuples CAN contain mutable objects like lists. t=(1,2,[3,4]) is valid.'},
+{q:'Why use tuples over lists?',choices:['More methods','Signal immutability & usable as dict keys','Easier syntax','Always smaller'],ans:1,exp:'Tuples communicate intent (data won\'t change), are hashable (dict keys), and marginally faster.'},
+]},
+
+{id:'sets',section:'Collections',icon:'⭕',title:'Python Sets',color:'#f97316',
+desc:'Sets store unique, unordered values. Perfect for deduplication and mathematical set operations. O(1) membership testing — much faster than lists for "is this value in the collection?" checks.',
+concepts:[
+{name:'Creating Sets',explain:'Use {} or set(). Empty set MUST use set() — {} creates empty dict!',
+code:`fruits = {<span class="st">"apple"</span>, <span class="st">"banana"</span>}\nnums = {<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">2</span>, <span class="nm">1</span>}  <span class="cm"># → {1,2,3}</span>\nempty_set = <span class="fn">set</span>()         <span class="cm"># NOT {} (that's dict!)</span>\n\n<span class="cm"># Sets are unordered — no indexing!</span>\n<span class="cm"># fruits[0]  → TypeError`},
+{name:'Set Operations',explain:'Union |, Intersection &, Difference -, Symmetric Difference ^.',
+code:`a = {<span class="nm">1</span>,<span class="nm">2</span>,<span class="nm">3</span>,<span class="nm">4</span>}; b = {<span class="nm">3</span>,<span class="nm">4</span>,<span class="nm">5</span>,<span class="nm">6</span>}\n<span class="fn">print</span>(a | b)   <span class="cm"># {1,2,3,4,5,6} union</span>\n<span class="fn">print</span>(a & b)   <span class="cm"># {3,4}          intersection</span>\n<span class="fn">print</span>(a - b)   <span class="cm"># {1,2}          difference</span>\n<span class="fn">print</span>(a ^ b)   <span class="cm"># {1,2,5,6}      symmetric diff`},
+],
+objectives:[
+{n:1,t:'Create sets with <strong>curly braces</strong> or <strong>set()</strong>.'},
+{n:2,t:'Know <strong>empty set is set()</strong>, not {} (that\'s empty dict).'},
+{n:3,t:'Understand sets store <strong>unique values only</strong>.'},
+{n:4,t:'Know sets are <strong>unordered</strong> — no indexing.'},
+{n:5,t:'Add with <strong>add()</strong>, remove with <strong>remove()</strong> or <strong>discard()</strong>.'},
+{n:6,t:'Use <strong>union |</strong>, <strong>intersection &</strong>, <strong>difference -</strong>, <strong>symmetric difference ^</strong>.'},
+{n:7,t:'Check <strong>subset <=</strong> and <strong>superset >=</strong>.'},
+{n:8,t:'Use sets for <strong>fast O(1) membership testing</strong>.'},
+{n:9,t:'Deduplicate a list with <strong>set(list)</strong>.'},
+{n:10,t:'Know <strong>frozenset</strong> is an immutable set.'},
+],
+problems:[
+{q:'What does {1,2,3,2,1} evaluate to?',choices:['{1,2,3,2,1}','{1,2,3}','Error','[1,2,3]'],ans:1,exp:'Sets remove duplicates. {1,2,3,2,1} → {1,2,3}.'},
+{q:'What does {} create?',choices:['Empty set','Empty list','Empty dict','Empty tuple'],ans:2,exp:'{} creates empty DICTIONARY. Use set() for empty set.'},
+{q:'Can you index a set like s[0]?',choices:['Yes','No — sets are unordered','Only positive index','Only if sorted'],ans:1,exp:'Sets are unordered → no index. s[0] raises TypeError.'},
+{q:'What does a | b return?',choices:['Intersection','Difference','Union','Symmetric Difference'],ans:2,exp:'| is union — all unique elements from both sets.'},
+{q:'Difference between remove() and discard()?',choices:['No difference','remove() raises KeyError if not found, discard() silently does nothing','discard() returns the value','remove() is faster'],ans:1,exp:'remove() raises KeyError if element not found. discard() silently does nothing. Use discard() when unsure.'},
+{q:'How do you remove duplicates from a list?',choices:['sorted(list)','set(list)','list.unique()','list.dedupe()'],ans:1,exp:'set(list) removes duplicates. Convert back: list(set([1,2,2,3])).'},
+{q:'What does {1,2,3} & {2,3,4} return?',choices:['{1,2,3,4}','{2,3}','{1,4}','Error'],ans:1,exp:'& is intersection — elements present in BOTH. → {2,3}.'},
+{q:'What is frozenset?',choices:['Set of frozen items','Immutable set','Sorted set','Set with no duplicates'],ans:1,exp:'frozenset is an immutable version of set. Can be used as dict key.'},
+{q:'What does {1,2,3} - {2,3,4} return?',choices:['{1}','{4}','{2,3}','{1,2,3,4}'],ans:0,exp:'- is difference — elements in LEFT not in right. {1,2,3}-{2,3,4} = {1}.'},
+{q:'What does {1,2}.issubset({1,2,3}) return?',choices:['True','False','Error','{1,2}'],ans:0,exp:'All elements of {1,2} are in {1,2,3} → True.'},
+]},
+
+{id:'dicts',section:'Collections',icon:'📖',title:'Python Dictionaries',color:'#eab308',
+desc:'Dictionaries store key-value pairs — the most important Python data structure for structured data. Keys are unique and must be hashable. Used everywhere: APIs, config, databases, data science.',
+concepts:[
+{name:'Creating & Accessing',explain:'d[key] raises KeyError. d.get(key, default) is safe.',
+code:`person = {<span class="st">"name"</span>:<span class="st">"Alice"</span>, <span class="st">"age"</span>:<span class="nm">30</span>}\n<span class="fn">print</span>(person[<span class="st">"name"</span>])         <span class="cm"># Alice</span>\n<span class="fn">print</span>(person.get(<span class="st">"age"</span>))     <span class="cm"># 30</span>\n<span class="fn">print</span>(person.get(<span class="st">"x"</span>, <span class="nm">0</span>))   <span class="cm"># 0 (safe default)`},
+{name:'Methods & Iteration',explain:'keys(), values(), items() for iteration. update() to merge.',
+code:`scores = {<span class="st">"Alice"</span>:<span class="nm">95</span>, <span class="st">"Bob"</span>:<span class="nm">82</span>}\nscores[<span class="st">"Carol"</span>] = <span class="nm">91</span>  <span class="cm"># add</span>\ndel scores[<span class="st">"Bob"</span>]       <span class="cm"># delete\n\n</span><span class="kw">for</span> k, v <span class="kw">in</span> scores.items():\n    <span class="fn">print</span>(<span class="st">f"{k}: {v}"</span>)\n\n<span class="cm"># Dict comprehension</span>\nd = {k: <span class="fn">len</span>(k) <span class="kw">for</span> k <span class="kw">in</span> [<span class="st">"a"</span>,<span class="st">"bb"</span>,<span class="st">"ccc"</span>]}`},
+],
+objectives:[
+{n:1,t:'Create dicts with <strong>curly brace key:value syntax</strong>.'},
+{n:2,t:'Access with <strong>dict[key]</strong> (raises KeyError if missing).'},
+{n:3,t:'Use <strong>.get(key, default)</strong> for safe access.'},
+{n:4,t:'Add/update with <strong>dict[key] = value</strong>.'},
+{n:5,t:'Remove with <strong>del dict[key]</strong> and <strong>.pop(key)</strong>.'},
+{n:6,t:'Iterate with <strong>.keys()</strong>, <strong>.values()</strong>, <strong>.items()</strong>.'},
+{n:7,t:'Merge with <strong>.update()</strong> or <strong>|</strong> operator (3.9+).'},
+{n:8,t:'Write <strong>dict comprehensions</strong>.'},
+{n:9,t:'Dict keys must be <strong>hashable</strong> (strings, ints, tuples — not lists).'},
+{n:10,t:'Check key existence with <strong>in</strong>: <code>\'key\' in my_dict</code>.'},
+],
+problems:[
+{q:"What does d.get('x','default') return when 'x' not in dict?",choices:['KeyError','None',"'default'","''"],ans:2,exp:'.get(key, default) returns default when key missing — avoids KeyError.'},
+{q:"What does 'c' in {'a':1,'b':2} return?",choices:['True','False','Error','None'],ans:1,exp:"'in' checks KEY existence. 'c' is not a key → False."},
+{q:'How do you iterate over keys AND values?',choices:['for k,v in dict:','for k,v in dict.items():','for k,v in dict.pairs():','for k,v in zip(dict):'],ans:1,exp:".items() returns key-value pairs as tuples. Unpack with for k, v."},
+{q:'What does d.pop("key") do?',choices:['Returns value only','Removes key and returns its value','Removes without returning','Creates new key'],ans:1,exp:'pop(key) removes the key AND returns its value. Raises KeyError if not found.'},
+{q:'What does {k:len(k) for k in ["a","bb","ccc"]} return?',choices:["{\"a\":1,\"bb\":2,\"ccc\":3}","{'a','bb','ccc'}","[1,2,3]",'Error'],ans:0,exp:'Dict comprehension: each word as key, its length as value.'},
+{q:'What happens accessing missing key directly?',code:`d = {'a':1}\nprint(d['b'])`,choices:['None','0','KeyError','False'],ans:2,exp:"d['b'] raises KeyError. Use d.get('b') for safe None return."},
+{q:'What does {"a":1}.keys() return?',choices:["['a']","('a',)","dict_keys(['a'])","'a'"],ans:2,exp:".keys() returns a dict_keys view. Convert: list(d.keys()) → ['a']."},
+{q:'Can lists be dict keys?',choices:['Yes','No — lists are unhashable','Only single-element','Yes with special syntax'],ans:1,exp:'Lists are mutable and unhashable → TypeError. Use tuples instead.'},
+{q:'How to merge two dicts in Python 3.9+?',choices:['dict1 + dict2','dict1.merge(dict2)','dict1 | dict2','Must use update()'],ans:2,exp:'Python 3.9+ supports | for dict merge. Also works: {**d1, **d2}.'},
+{q:'What does len({"a":1,"b":2,"c":3}) return?',choices:['6','3','2','Error'],ans:1,exp:'len() on dict returns number of KEY-VALUE PAIRS. 3 pairs → 3.'},
+]},
+
+// ── SECTION 4: CONTROL FLOW
+{id:'ifelse',section:'Control Flow',icon:'🔀',title:'Python If...Else',color:'#06b6d4',
+desc:'If/elif/else is Python\'s decision-making structure. Check conditions top-to-bottom — first True match wins. The ternary expression gives you one-line conditionals.',
+concepts:[
+{name:'if / elif / else',explain:'Check conditions in order. Python stops at first True condition.',
+code:`score = <span class="nm">78</span>\n<span class="kw">if</span> score >= <span class="nm">90</span>:    grade = <span class="st">"A"</span>\n<span class="kw">elif</span> score >= <span class="nm">80</span>: grade = <span class="st">"B"</span>\n<span class="kw">elif</span> score >= <span class="nm">70</span>: grade = <span class="st">"C"</span>\n<span class="kw">elif</span> score >= <span class="nm">60</span>: grade = <span class="st">"D"</span>\n<span class="kw">else</span>:             grade = <span class="st">"F"</span>\n<span class="fn">print</span>(<span class="st">f"Grade: {grade}"</span>)   <span class="cm"># Grade: C`},
+{name:'Ternary & Short-circuit',explain:'One-line if-else. Use and/or for combined conditions.',
+code:`age = <span class="nm">20</span>\nstatus = <span class="st">"adult"</span> <span class="kw">if</span> age >= <span class="nm">18</span> <span class="kw">else</span> <span class="st">"minor"</span>\n\n<span class="cm"># Nested conditions</span>\n<span class="kw">if</span> x > <span class="nm">0</span> <span class="kw">and</span> x < <span class="nm">100</span>:\n    <span class="fn">print</span>(<span class="st">"in range"</span>)\n\n<span class="cm"># Chained comparison (Python-style)</span>\n<span class="kw">if</span> <span class="nm">0</span> < x < <span class="nm">100</span>:\n    <span class="fn">print</span>(<span class="st">"in range"</span>)`},
+],
+objectives:[
+{n:1,t:'Write <strong>if/elif/else</strong> chains for multiple conditions.'},
+{n:2,t:'Python checks conditions <strong>top-to-bottom</strong>, stops at first True.'},
+{n:3,t:'Use the <strong>ternary expression</strong>: <code>val_true if condition else val_false</code>.'},
+{n:4,t:'Write <strong>nested if statements</strong>.'},
+{n:5,t:'Combine conditions with <strong>and / or / not</strong>.'},
+{n:6,t:'else is <strong>optional</strong> — if/elif can stand alone.'},
+{n:7,t:'Use <strong>chained comparisons</strong>: <code>0 <= x <= 100</code>.'},
+{n:8,t:'Understand Python has no switch/case — use <strong>elif chains or match (3.10+)</strong>.'},
+{n:9,t:'Use <strong>guard clauses</strong>: return early to reduce nesting.'},
+{n:10,t:'Use <strong>in</strong> operator in conditions for concise membership checks.'},
+],
+problems:[
+{q:'What is the output?',code:`x = 15\nif x > 10:\n    print("big")\nelif x > 5:\n    print("medium")\nelse:\n    print("small")`,choices:['big','medium','small','bigmedium'],ans:0,exp:'x=15 > 10 is True → prints "big" and STOPS. elif is never checked.'},
+{q:'What does this ternary return?',code:`age = 16\nresult = "adult" if age >= 18 else "minor"`,choices:['adult','minor','True','False'],ans:1,exp:'16>=18 is False → returns "minor" (else value).'},
+{q:'How many elif clauses can you have?',choices:['Only 1','Only 3','As many as needed','None'],ans:2,exp:'You can have unlimited elif clauses.'},
+{q:'What is the output?',code:`x = 5\nif x > 3 and x < 10:\n    print("yes")\nelse:\n    print("no")`,choices:['yes','no','True','Error'],ans:0,exp:'5>3 is True AND 5<10 is True → "yes".'},
+{q:'What does this ternary chain return?',code:`score = 75\ngrade = "A" if score>=90 else "B" if score>=80 else "C"`,choices:['A','B','C','Error'],ans:2,exp:'75>=90 False, 75>=80 False → "C".'},
+{q:'What does this print?',code:`x = 0\nif x:\n    print("truthy")\nelif not x:\n    print("falsy")`,choices:['truthy','falsy','nothing','Error'],ans:1,exp:'x=0 is falsy → if fails. not x = True → elif runs → "falsy".'},
+{q:'What is chained comparison result?',code:`x = 5\nprint(1 < x < 10)`,choices:['True','False','Error','None'],ans:0,exp:'1<5 True AND 5<10 True → True.'},
+{q:'What does if x in ["a","b","c"] replace?',choices:['if x=="a" and x=="b" and x=="c"','if x=="a" or x=="b" or x=="c"','if x contains ["a","b","c"]','if x == ["a","b","c"]'],ans:1,exp:'"in" with list replaces multiple == checks with "or". Much more readable!'},
+{q:'What prints here?',code:`x = 10\nif x > 0:\n    if x > 5:\n        print("over 5")\n    print("positive")`,choices:['over 5 only','positive only','over 5 then positive','Error'],ans:2,exp:'Both are printed. x>0 True → enter outer. x>5 True → print "over 5". Then print "positive" (still in outer if).'},
+{q:'What is a guard clause?',choices:['A try/except block','Returning early to reduce nesting','A nested if','An elif chain'],ans:1,exp:'Guard clauses check conditions at the top and return early: if not valid: return. Reduces deep nesting.'},
+]},
+
+{id:'match',section:'Control Flow',icon:'🎯',title:'Python Match (3.10+)',color:'#a855f7',
+desc:'Match is structural pattern matching — Python\'s modern alternative to long if/elif chains. Far more powerful than switch/case: it can match values, types, sequences, and destructure objects.',
+concepts:[
+{name:'Basic Match',explain:'Match a subject against patterns. _ is wildcard/default.',
+code:`cmd = <span class="st">"quit"</span>\n<span class="kw">match</span> cmd:\n    <span class="kw">case</span> <span class="st">"quit"</span>:  <span class="fn">print</span>(<span class="st">"Quitting"</span>)\n    <span class="kw">case</span> <span class="st">"help"</span>:  <span class="fn">print</span>(<span class="st">"Showing help"</span>)\n    <span class="kw">case</span> _:       <span class="fn">print</span>(<span class="st">"Unknown"</span>)  <span class="cm"># wildcard</span>`},
+{name:'Structural Matching',explain:'Match and unpack tuples, classes, OR patterns (|), guards.',
+code:`point = (<span class="nm">0</span>, <span class="nm">5</span>)\n<span class="kw">match</span> point:\n    <span class="kw">case</span> (<span class="nm">0</span>, <span class="nm">0</span>):   <span class="fn">print</span>(<span class="st">"Origin"</span>)\n    <span class="kw">case</span> (<span class="nm">0</span>, y):   <span class="fn">print</span>(<span class="st">f"Y-axis at {y}"</span>)  <span class="cm"># this!</span>\n    <span class="kw">case</span> (x, y):   <span class="fn">print</span>(<span class="st">f"Point ({x},{y})"</span>)\n\n<span class="cm"># OR pattern</span>\n<span class="kw">case</span> <span class="st">"start"</span> | <span class="st">"begin"</span>:\n    <span class="fn">print</span>(<span class="st">"starting"</span>)`},
+],
+objectives:[
+{n:1,t:'Write a <strong>basic match statement</strong>.'},
+{n:2,t:'Use <strong>_ wildcard</strong> as default catch-all.'},
+{n:3,t:'Match multiple values with <strong>| (or)</strong>.'},
+{n:4,t:'Use <strong>structural matching</strong> to unpack tuples.'},
+{n:5,t:'Use <strong>guards</strong> with if: <code>case x if x > 0:</code>.'},
+{n:6,t:'Understand match requires <strong>Python 3.10+</strong>.'},
+{n:7,t:'Know match has <strong>no fall-through</strong> unlike C switch.'},
+{n:8,t:'Match evaluates <strong>top-to-bottom</strong>, stops at first match.'},
+{n:9,t:'Captured variables in case are <strong>bound locally</strong>.'},
+{n:10,t:'Know match\'s advantage: <strong>structural destructuring</strong>.'},
+],
+problems:[
+{q:'What Python version introduced match?',choices:['3.8','3.9','3.10','3.12'],ans:2,exp:'match statement was introduced in Python 3.10 via PEP 634.'},
+{q:'What does _ do in a match case?',choices:['Matches None','Matches empty string','Matches anything (wildcard)','Causes error'],ans:2,exp:'_ is the wildcard/default — matches any value not matched above.'},
+{q:'What is the output?',code:`x = 2\nmatch x:\n    case 1: print("one")\n    case 2: print("two")\n    case _: print("other")`,choices:['one','two','other','Error'],ans:1,exp:'x=2 matches case 2 → "two". Match stops.'},
+{q:'How do you match multiple values?',choices:['case 1 or 2:','case [1,2]:','case 1 | 2:','case (1,2):'],ans:2,exp:'Use | for OR: case 1 | 2 | 3 matches any of those values.'},
+{q:'What does case (0, y) match?',choices:['Only (0,0)','Any tuple where first is 0','Any tuple','Any pair of numbers'],ans:1,exp:'case (0, y) matches any 2-tuple where first element is 0. y captures the second value.'},
+{q:'Does Python match have fall-through?',choices:['Yes','No','Only with fallthrough keyword','Only adjacent cases'],ans:1,exp:'NO fall-through. Once a case matches and runs, match exits completely.'},
+{q:'What output does this give?',code:`cmd = "start"\nmatch cmd:\n    case "start" | "begin": print("starting")\n    case "stop" | "quit": print("stopping")`,choices:['starting','stopping','Error','Nothing'],ans:0,exp:'"start" matches "start" | "begin" → "starting".'},
+{q:'What is a guard in match?',choices:['A try/except','An if condition on a case','Wildcard _','A nested match'],ans:1,exp:'Guards add conditions: case x if x > 0 matches only if pattern matches AND x > 0.'},
+{q:'What is match\'s main advantage over if/elif?',choices:['Faster','Can destructure data inline','Less code always','Works in all Python versions'],ans:1,exp:'Match can unpack and destructure sequences, tuples, and classes inline — if/elif cannot.'},
+{q:'Can match be used on strings?',choices:['No, only numbers','Yes, any type','Only with | operator','Only Python 3.12+'],ans:1,exp:'match works on any type — strings, integers, tuples, class instances. Very flexible.'},
+]},
+
+{id:'while',section:'Control Flow',icon:'🔁',title:'Python While Loops',color:'#ef4444',
+desc:'While loops repeat as long as a condition is True. Ideal when you don\'t know the iteration count in advance — user input validation, reading streams, event-driven programming.',
+concepts:[
+{name:'While & break',explain:'Keep looping. break exits immediately. ALWAYS update the condition!',
+code:`count = <span class="nm">0</span>\n<span class="kw">while</span> count < <span class="nm">5</span>:\n    <span class="fn">print</span>(count)\n    count += <span class="nm">1</span>    <span class="cm"># MUST update!\n\n</span><span class="cm"># Infinite loop with break</span>\nx = <span class="nm">0</span>\n<span class="kw">while</span> <span class="kw">True</span>:\n    <span class="kw">if</span> x == <span class="nm">3</span>: <span class="kw">break</span>\n    <span class="fn">print</span>(x); x += <span class="nm">1</span>`},
+{name:'continue & else',explain:'continue skips rest of iteration. else runs if loop ends without break.',
+code:`n = <span class="nm">0</span>\n<span class="kw">while</span> n < <span class="nm">6</span>:\n    n += <span class="nm">1</span>\n    <span class="kw">if</span> n % <span class="nm">2</span> != <span class="nm">0</span>: <span class="kw">continue</span>\n    <span class="fn">print</span>(n)   <span class="cm"># 2 4 6\n\n</span>count = <span class="nm">3</span>\n<span class="kw">while</span> count > <span class="nm">0</span>:\n    count -= <span class="nm">1</span>\n<span class="kw">else</span>:\n    <span class="fn">print</span>(<span class="st">"Done!"</span>)   <span class="cm"># runs!</span>`},
+],
+objectives:[
+{n:1,t:'Write a <strong>while loop</strong> that repeats while condition is True.'},
+{n:2,t:'<strong>Always update the condition variable</strong> to avoid infinite loops.'},
+{n:3,t:'Use <strong>break</strong> to exit a loop immediately.'},
+{n:4,t:'Use <strong>continue</strong> to skip the current iteration.'},
+{n:5,t:'Use <strong>while True</strong> with break for event-driven loops.'},
+{n:6,t:'Use the <strong>while...else</strong> clause.'},
+{n:7,t:'Implement <strong>user input validation</strong> with while.'},
+{n:8,t:'Use while for <strong>unknown iteration counts</strong>, for for known ones.'},
+{n:9,t:'Write <strong>countdown</strong> and <strong>accumulation</strong> loops.'},
+{n:10,t:'Avoid the common bug: <strong>forgetting to update loop variable</strong>.'},
+],
+problems:[
+{q:'What is the output?',code:`n = 10\nwhile n > 0:\n    n -= 3\nprint(n)`,choices:['0','1','-2','3'],ans:2,exp:'n: 10→7→4→1→-2. When n=-2, -2>0 is False, loop ends. print(-2).'},
+{q:'What does continue do?',choices:['Exits the loop','Skips to next iteration','Restarts loop','Does nothing'],ans:1,exp:'continue skips the rest of the current iteration body and goes back to the condition check.'},
+{q:'When does while...else run?',choices:['Always','Never','When loop finishes without break','When break is hit'],ans:2,exp:'else runs when condition becomes False NATURALLY. If break exits the loop, else is SKIPPED.'},
+{q:'How many times does this loop run?',code:`while True:\n    print("Hello")`,choices:['0','1','100','Forever'],ans:3,exp:'while True never becomes False → infinite loop. Use break inside to exit.'},
+{q:'What does this print?',code:`i = 0\nwhile i < 5:\n    i += 1\n    if i == 3: continue\n    print(i)`,choices:['1 2 3 4 5','1 2 4 5','0 1 2 4','3'],ans:1,exp:'Prints 1,2, skips 3, prints 4,5.'},
+{q:'Best pattern for input validation?',choices:['if not valid: ask','while not valid: ask','for attempt in range(3):','try: ask except:'],ans:1,exp:'while loop keeps asking until valid input: while True: ... if valid: break.'},
+{q:'What happens if you forget to update loop variable?',choices:['Loop runs once','Loop never starts','Infinite loop','SyntaxError'],ans:2,exp:'If condition variable never updates, condition stays True forever → infinite loop!'},
+{q:'What does this sum?',code:`total = 0\nn = 1\nwhile n <= 5:\n    total += n\n    n += 1\nprint(total)`,choices:['5','10','15','25'],ans:2,exp:'1+2+3+4+5 = 15. Classic while accumulation.'},
+{q:'What is "while True: ... break" good for?',choices:['Infinite loop with no exit','Loop that runs at least once, exits when condition met','Loop that runs exactly once','Loop with no body'],ans:1,exp:'while True + break = do-while pattern. Always runs at least once, exits when condition inside is met.'},
+{q:'What does else print?',code:`n = 5\nwhile n > 0:\n    n -= 2\nelse:\n    print("done")`,choices:['Nothing','done','5','Error'],ans:1,exp:'n: 5→3→1→-1. Loop ends normally → else runs → "done".'},
+]},
+
+{id:'forloops',section:'Control Flow',icon:'🔄',title:'Python For Loops',color:'#3572A5',
+desc:'For loops iterate over any iterable — lists, strings, dicts, ranges. The most common Python loop. Combine with enumerate, zip, and comprehensions for elegant, Pythonic code.',
+concepts:[
+{name:'For Loops Basics',explain:'Iterate over any iterable — each turn gives next item.',
+code:`<span class="kw">for</span> fruit <span class="kw">in</span> [<span class="st">"apple"</span>,<span class="st">"banana"</span>]:\n    <span class="fn">print</span>(fruit)\n\n<span class="kw">for</span> char <span class="kw">in</span> <span class="st">"Python"</span>:     <span class="cm"># strings!</span>\n    <span class="fn">print</span>(char)\n\n<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>):\n    <span class="fn">print</span>(i)   <span class="cm"># 0,1,2,3,4`},
+{name:'enumerate, zip, dict',explain:'enumerate = index+value. zip = parallel iteration.',
+code:`fruits = [<span class="st">"apple"</span>,<span class="st">"banana"</span>,<span class="st">"cherry"</span>]\n<span class="kw">for</span> i, f <span class="kw">in</span> <span class="fn">enumerate</span>(fruits):\n    <span class="fn">print</span>(<span class="st">f"{i}: {f}"</span>)\n\nnames=[<span class="st">"Alice"</span>,<span class="st">"Bob"</span>]; scores=[<span class="nm">95</span>,<span class="nm">87</span>]\n<span class="kw">for</span> n, s <span class="kw">in</span> <span class="fn">zip</span>(names, scores):\n    <span class="fn">print</span>(<span class="st">f"{n}: {s}"</span>)\n\n<span class="kw">for</span> k, v <span class="kw">in</span> {<span class="st">"a"</span>:<span class="nm">1</span>}.items():\n    <span class="fn">print</span>(k, v)`},
+],
+objectives:[
+{n:1,t:'Iterate over lists, strings, tuples, dicts, and any iterable.'},
+{n:2,t:'Use <strong>range(start, stop, step)</strong>.'},
+{n:3,t:'Use <strong>enumerate()</strong> for index and value together.'},
+{n:4,t:'Use <strong>zip()</strong> to iterate multiple sequences in parallel.'},
+{n:5,t:'Use <strong>break</strong> and <strong>continue</strong> in for loops.'},
+{n:6,t:'Write <strong>nested for loops</strong>.'},
+{n:7,t:'Iterate dict with <strong>.items(), .keys(), .values()</strong>.'},
+{n:8,t:'Use <strong>for...else</strong>.'},
+{n:9,t:'Use <strong>list/dict comprehensions</strong>.'},
+{n:10,t:'Use <strong>reversed()</strong> and <strong>sorted()</strong> in for loops.'},
+],
+problems:[
+{q:'What does range(2,10,3) produce?',choices:['2,5,8','2,4,6,8','3,6,9','2,5,8,11'],ans:0,exp:'Start=2, stop=10, step=3. Values: 2, 5, 8.'},
+{q:'What does enumerate() provide?',choices:['Length','Index and value together','Reversed order','Sorted order'],ans:1,exp:'enumerate() returns (index, value) pairs. for i, v in enumerate(list).'},
+{q:'What does zip([1,2,3],["a","b","c"]) produce?',choices:['[1,2,3,"a","b","c"]','[(1,"a"),(2,"b"),(3,"c")]','{1:"a",2:"b"}',"Error"],ans:1,exp:'zip() pairs items: (1,"a"), (2,"b"), (3,"c").'},
+{q:'What does this print?',code:`for i in range(3):\n    if i == 1: continue\n    print(i)`,choices:['0 1 2','0 2','1','Error'],ans:1,exp:'When i=1, continue skips. Output: 0, then 2.'},
+{q:'When does for...else run?',choices:['Always','When break hit','When loop completes without break','On error'],ans:2,exp:'else runs when the iterable is EXHAUSTED without a break.'},
+{q:'How many total iterations?',code:`for i in range(3):\n    for j in range(4):\n        print(i,j)`,choices:['3','4','7','12'],ans:3,exp:'3 × 4 = 12 total iterations.'},
+{q:'What does list(range(5)) produce?',choices:['range(5)','[0,1,2,3,4]','[1,2,3,4,5]','(0,1,2,3,4)'],ans:1,exp:'list() forces range to generate all values: [0,1,2,3,4].'},
+{q:'How do you loop over a string\'s characters?',choices:['for char in chars("hello"):','for char in "hello":','for char = "hello":','for i, char in "hello":'],ans:1,exp:'Strings are iterable. "for char in \'hello\'" gives each character.'},
+{q:'What does sorted([3,1,4,1,5], reverse=True) produce?',choices:['[3,1,4,1,5]','[1,1,3,4,5]','[5,4,3,1,1]','Error'],ans:2,exp:'sorted() with reverse=True gives descending order: [5,4,3,1,1].'},
+{q:'What does for k in dict iterate over?',choices:['Values','Keys and values','Keys only','Items'],ans:2,exp:'Plain "for k in dict" iterates over KEYS only. Use .items() for both.'},
+]},
+
+// ── SECTION 5: FUNCTIONS
+{id:'functions',section:'Functions',icon:'⚡',title:'Python Functions',color:'#22c55e',
+desc:'Functions are the building blocks of all programs — reusable, testable, named blocks of code. Well-designed functions make code modular and readable. Every professional Python developer is a master of functions.',
+concepts:[
+{name:'def, parameters, return',explain:'Define with def. Parameters = inputs. return = output.',
+code:`<span class="kw">def</span> <span class="fn">greet</span>(name):\n    <span class="st">"""Return greeting."""</span>\n    <span class="kw">return</span> <span class="st">f"Hello, {name}!"</span>\n\n<span class="fn">print</span>(<span class="fn">greet</span>(<span class="st">"Alice"</span>))  <span class="cm"># Hello, Alice!\n\n</span><span class="kw">def</span> <span class="fn">min_max</span>(nums):\n    <span class="kw">return</span> <span class="fn">min</span>(nums), <span class="fn">max</span>(nums)  <span class="cm"># tuple!\n\nlo, hi = <span class="fn">min_max</span>([<span class="nm">3</span>,<span class="nm">1</span>,<span class="nm">9</span>,<span class="nm">4</span>])`},
+{name:'Default, *args, **kwargs',explain:'Default values, variable positional args, variable keyword args.',
+code:`<span class="kw">def</span> <span class="fn">power</span>(base, exp=<span class="nm">2</span>):   <span class="cm"># default</span>\n    <span class="kw">return</span> base ** exp\n\n<span class="kw">def</span> <span class="fn">total</span>(*args):          <span class="cm"># any positional</span>\n    <span class="kw">return</span> <span class="fn">sum</span>(args)\n\n<span class="kw">def</span> <span class="fn">info</span>(**kwargs):        <span class="cm"># any keyword</span>\n    <span class="kw">for</span> k,v <span class="kw">in</span> kwargs.items():\n        <span class="fn">print</span>(<span class="st">f"{k}={v}"</span>)`},
+{name:'Lambda Functions',explain:'Anonymous one-line functions. Great for sorting and callbacks.',
+code:`double = <span class="kw">lambda</span> x: x * <span class="nm">2</span>\n<span class="fn">print</span>(<span class="fn">double</span>(<span class="nm">5</span>))   <span class="cm"># 10\n\n</span>people = [(<span class="st">"Alice"</span>,<span class="nm">30</span>), (<span class="st">"Bob"</span>,<span class="nm">25</span>)]\npeople.sort(key=<span class="kw">lambda</span> p: p[<span class="nm">1</span>])\n<span class="fn">print</span>(people)   <span class="cm"># sorted by age`},
+],
+objectives:[
+{n:1,t:'Define with <strong>def</strong> and call by name.'},
+{n:2,t:'Use <strong>parameters</strong> for input and <strong>return</strong> for output.'},
+{n:3,t:'Write functions with <strong>default parameter values</strong>.'},
+{n:4,t:'Call with <strong>keyword arguments</strong> in any order.'},
+{n:5,t:'Accept variable positional args with <strong>*args</strong> (tuple).'},
+{n:6,t:'Accept variable keyword args with <strong>**kwargs</strong> (dict).'},
+{n:7,t:'Write <strong>lambda functions</strong> for short anonymous use.'},
+{n:8,t:'Document with <strong>docstrings</strong>.'},
+{n:9,t:'Understand <strong>local scope</strong>: function variables are local.'},
+{n:10,t:'Return <strong>multiple values</strong> as a tuple.'},
+],
+problems:[
+{q:'What does a function return with no return statement?',choices:['0','False','None','Error'],ans:2,exp:'Functions without return implicitly return None.'},
+{q:'What does *args allow?',choices:['Only keyword args','Any number of positional args','Only one arg','No args'],ans:1,exp:'*args collects any number of positional arguments into a tuple.'},
+{q:'What does this print?',code:`def power(base, exp=2):\n    return base ** exp\nprint(power(3))`,choices:['3','6','9','Error'],ans:2,exp:'exp defaults to 2. power(3) = 3**2 = 9.'},
+{q:'What does a lambda do?',choices:['Creates a class','Creates a named function','Creates anonymous one-line function','Creates a module'],ans:2,exp:'lambda creates a small anonymous function. lambda x: x*2 is equivalent to def f(x): return x*2.'},
+{q:'What does sum of *args print?',code:`def add(*args):\n    return sum(args)\nprint(add(1,2,3,4))`,choices:['[1,2,3,4]','10','4','Error'],ans:1,exp:'*args collects as tuple (1,2,3,4). sum() = 10.'},
+{q:'What does **kwargs represent?',choices:['Two dicts','Any keyword args as dict','Variable positional args','A pointer'],ans:1,exp:'**kwargs collects keyword arguments into a dict: f(name="Alice", age=30) → kwargs = {"name":"Alice","age":30}.'},
+{q:'Can a function return multiple values?',code:`def f(): return 1, 2, 3`,choices:['No','Yes, as a tuple','Yes, as a list','Yes, only two'],ans:1,exp:'Multiple values are packed into a tuple automatically. a, b, c = f() unpacks them.'},
+{q:'What is a local variable?',choices:['A global variable','Defined inside a function','A parameter','A constant'],ans:1,exp:'Local variables exist only inside the function. Destroyed when function returns.'},
+{q:'Which is correct lambda syntax for squaring?',choices:['lambda x => x**2','lambda(x): x**2','lambda x: x**2','def lambda(x): return x**2'],ans:2,exp:'Correct: lambda parameters: expression. lambda x: x**2.'},
+{q:'What does a docstring do?',code:`def add(a,b):\n    """Add two numbers."""\n    return a + b`,choices:['Ignored completely','Documents function, accessible via __doc__','Executed as code','Printed on call'],ans:1,exp:'Docstrings are stored in __doc__ and used by help() and IDEs.'},
+]},
+
+{id:'range',section:'Functions',icon:'📏',title:'Python Range',color:'#eab308',
+desc:'range() generates number sequences lazily — no list created in memory. Essential for for loops and working with numeric sequences efficiently.',
+concepts:[
+{name:'range() Forms',explain:'range(stop), range(start,stop), range(start,stop,step).',
+code:`<span class="fn">print</span>(<span class="fn">list</span>(<span class="fn">range</span>(<span class="nm">5</span>)))          <span class="cm"># [0,1,2,3,4]</span>\n<span class="fn">print</span>(<span class="fn">list</span>(<span class="fn">range</span>(<span class="nm">2</span>,<span class="nm">8</span>)))       <span class="cm"># [2,3,4,5,6,7]</span>\n<span class="fn">print</span>(<span class="fn">list</span>(<span class="fn">range</span>(<span class="nm">0</span>,<span class="nm">10</span>,<span class="nm">2</span>)))   <span class="cm"># [0,2,4,6,8]</span>\n<span class="fn">print</span>(<span class="fn">list</span>(<span class="fn">range</span>(<span class="nm">5</span>,<span class="nm">0</span>,-<span class="nm">1</span>)))   <span class="cm"># [5,4,3,2,1]`},
+{name:'Range Properties',explain:'range supports len(), indexing, and in — all O(1).',
+code:`r = <span class="fn">range</span>(<span class="nm">0</span>, <span class="nm">100</span>, <span class="nm">10</span>)\n<span class="fn">print</span>(<span class="fn">len</span>(r))     <span class="cm"># 10</span>\n<span class="fn">print</span>(r[<span class="nm">3</span>])       <span class="cm"># 30</span>\n<span class="fn">print</span>(<span class="nm">50</span> <span class="kw">in</span> r)    <span class="cm"># True</span>\n<span class="fn">print</span>(<span class="nm">55</span> <span class="kw">in</span> r)    <span class="cm"># False (not in step)`},
+],
+objectives:[
+{n:1,t:'Use <strong>range(n)</strong> for 0 to n-1.'},
+{n:2,t:'Use <strong>range(start, stop)</strong> for custom bounds.'},
+{n:3,t:'Use <strong>range(start, stop, step)</strong> to skip values.'},
+{n:4,t:'Use <strong>negative step</strong> to count down.'},
+{n:5,t:'Know range is <strong>lazy</strong> — generates on demand.'},
+{n:6,t:'Convert to list with <strong>list(range(...))</strong>.'},
+{n:7,t:'range supports <strong>len() and indexing</strong>.'},
+{n:8,t:'Test membership with <strong>in</strong> — O(1).'},
+{n:9,t:'The <strong>stop value is EXCLUDED</strong>.'},
+{n:10,t:'Use range with <strong>reversed()</strong> or negative step for countdown.'},
+],
+problems:[
+{q:'What does list(range(3,8)) produce?',choices:['[3,4,5,6,7,8]','[3,4,5,6,7]','[4,5,6,7]','[0,1,2,3,4,5,6,7,8]'],ans:1,exp:'range(3,8): start=3, stop=8 (excluded). [3,4,5,6,7].'},
+{q:'What does list(range(10,0,-2)) produce?',choices:['[10,8,6,4,2]','[10,8,6,4,2,0]','[0,2,4,6,8,10]','[8,6,4,2]'],ans:0,exp:'Start=10, step=-2, stop before 0: 10,8,6,4,2.'},
+{q:'Is range lazy or eager?',choices:['Eager — creates full list','Lazy — generates on demand','Both','Neither'],ans:1,exp:'range() is lazy. It calculates values on demand, not all at once.'},
+{q:'What does len(range(5,15,2)) return?',choices:['5','10','6','7'],ans:0,exp:'range(5,15,2) = 5,7,9,11,13 — 5 values.'},
+{q:'What does range(5)[2] return?',choices:['5','3','2','Error'],ans:2,exp:'range(5)=0,1,2,3,4. Index [2] = value 2.'},
+{q:'Is 99 in range(0,100,2)?',choices:['True','False','Error','Depends'],ans:1,exp:'range(0,100,2) = even numbers only. 99 is odd → False.'},
+{q:'How to count 1 to 10 inclusive?',choices:['range(10)','range(1,10)','range(1,11)','range(1,10,1)'],ans:2,exp:'range(1,11): stop=11 so we get 1..10.'},
+{q:'What does list(range(0)) return?',choices:['[0]','[]','Error','[None]'],ans:1,exp:'range(0) is empty. list(range(0)) = [].'},
+{q:'How many iterations does range(100) do?',choices:['99','100','101','Depends'],ans:1,exp:'range(100) = 0 through 99 = exactly 100 values.'},
+{q:'Correct countdown from 10 to 1?',choices:['range(10)','range(10,0)','range(10,0,-1)','range(-1,10)'],ans:2,exp:'range(10,0,-1): start=10, stop=0 (excluded), step=-1. Gives 10,9,...,1.'},
+]},
+
+// ── SECTION 6: ADVANCED TOOLS
+{id:'iterators',section:'Advanced Tools',icon:'⏭️',title:'Python Iterators',color:'#06b6d4',
+desc:'Iterators produce values one at a time. Every for loop uses iterators. Generators extend this with lazy evaluation — process huge datasets without loading them all into memory.',
+concepts:[
+{name:'iter() and next()',explain:'iter() gets an iterator from an iterable. next() advances it.',
+code:`my_list = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]\nit = <span class="fn">iter</span>(my_list)\n<span class="fn">print</span>(<span class="fn">next</span>(it))   <span class="cm"># 1</span>\n<span class="fn">print</span>(<span class="fn">next</span>(it))   <span class="cm"># 2</span>\n<span class="fn">print</span>(<span class="fn">next</span>(it))   <span class="cm"># 3</span>\n<span class="cm"># next(it)       # StopIteration!`},
+{name:'Generators',explain:'yield pauses a function and returns a value. Resumes on next call.',
+code:`<span class="kw">def</span> <span class="fn">countdown</span>(n):\n    <span class="kw">while</span> n > <span class="nm">0</span>:\n        <span class="kw">yield</span> n\n        n -= <span class="nm">1</span>\n\n<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">countdown</span>(<span class="nm">3</span>):\n    <span class="fn">print</span>(n)   <span class="cm"># 3, 2, 1\n\n</span>gen = (x**<span class="nm">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">5</span>))  <span class="cm"># lazy!</span>`},
+],
+objectives:[
+{n:1,t:'Distinguish <strong>iterable</strong> (can be looped) from <strong>iterator</strong> (stateful, has __next__).'},
+{n:2,t:'Use <strong>iter()</strong> to get an iterator.'},
+{n:3,t:'Use <strong>next()</strong> to advance.'},
+{n:4,t:'Know <strong>StopIteration</strong> signals exhaustion.'},
+{n:5,t:'Write <strong>generator functions</strong> with <code>yield</code>.'},
+{n:6,t:'Write <strong>generator expressions</strong> with ().'},
+{n:7,t:'Generators are <strong>lazy</strong> — compute on demand.'},
+{n:8,t:'for loops call <strong>iter() then next()</strong> automatically.'},
+{n:9,t:'Build <strong>custom iterators</strong> with __iter__ and __next__.'},
+{n:10,t:'Know <strong>itertools</strong> for advanced patterns.'},
+],
+problems:[
+{q:'What does iter() return?',choices:['A copy','An iterator object','The first value','The length'],ans:1,exp:'iter() returns an iterator object with a __next__ method.'},
+{q:'What happens when next() is called on exhausted iterator?',choices:['Returns None','Returns 0','StopIteration','Resets'],ans:2,exp:'StopIteration exception is raised. for loops catch this automatically.'},
+{q:'What keyword makes a function a generator?',choices:['return','generate','yield','async'],ans:2,exp:'yield pauses execution and returns a value. Next next() call resumes.'},
+{q:'Difference between [] and () in comprehensions?',choices:['No difference','[] list, () generator','() tuple','[] dict'],ans:1,exp:'[x for x in range(5)] = list (all values now). (x for x in range(5)) = generator (lazy).'},
+{q:'Are generators lazy or eager?',choices:['Eager','Lazy','Both','Neither'],ans:1,exp:'Generators compute values ONE AT A TIME as requested. Memory efficient for large data.'},
+{q:'What does this print?',code:`it = iter([10,20,30])\nprint(next(it))\nprint(next(it))`,choices:['10 20','20 30','10 10','Error'],ans:0,exp:'First next()=10, second next()=20.'},
+{q:'How does for loop use iterators?',choices:['Calls list() first','Calls iter() then next() until StopIteration','Uses a counter','Uses recursion'],ans:1,exp:'for x in iterable internally calls iter() once, then next() each iteration.'},
+{q:'Which module has advanced iterators?',choices:['operators','functools','itertools','collections'],ans:2,exp:'itertools: chain, cycle, islice, product, permutations, combinations, etc.'},
+{q:'Can a generator be reused?',choices:['Yes, it resets','No, must recreate','Only with iter()','Yes with .reset()'],ans:1,exp:'Once exhausted, a generator cannot be reused. Create a new instance.'},
+{q:'What is a generator expression?',choices:['Function with yield','(x for x in iterable)','[x for x in iterable]','generate(iterable)'],ans:1,exp:'Generator expressions use () syntax and are lazy. (x**2 for x in range(10)).'},
+]},
+
+{id:'modules',section:'Advanced Tools',icon:'📦',title:'Python Modules',color:'#3572A5',
+desc:'Modules are Python files with reusable code. Python\'s standard library has 200+ modules. Third-party packages via pip extend Python to machine learning, web, data science, and beyond.',
+concepts:[
+{name:'import Syntax',explain:'import full module, or from module import specific names.',
+code:`<span class="kw">import</span> math\n<span class="fn">print</span>(math.pi)              <span class="cm"># 3.14159\n\n</span><span class="kw">from</span> math <span class="kw">import</span> sqrt, ceil\n<span class="fn">print</span>(<span class="fn">sqrt</span>(<span class="nm">16</span>))             <span class="cm"># 4.0\n\n</span><span class="kw">import</span> random <span class="kw">as</span> rnd         <span class="cm"># alias</span>\n<span class="fn">print</span>(rnd.randint(<span class="nm">1</span>, <span class="nm">10</span>))`},
+{name:'Custom Modules & __main__',explain:'Any .py file is a module. __name__ guard prevents running on import.',
+code:`<span class="cm"># myutil.py</span>\n<span class="kw">def</span> <span class="fn">add</span>(a,b): <span class="kw">return</span> a+b\nPI = <span class="nm">3.14159</span>\n\n<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:\n    <span class="fn">print</span>(<span class="fn">add</span>(<span class="nm">3</span>,<span class="nm">4</span>))  <span class="cm"># only when run directly\n\n</span><span class="cm"># main.py</span>\n<span class="kw">import</span> myutil\n<span class="fn">print</span>(myutil.PI)`},
+],
+objectives:[
+{n:1,t:'Use <strong>import module</strong> to import an entire module.'},
+{n:2,t:'Use <strong>from module import name</strong> for specific functions.'},
+{n:3,t:'Use <strong>import module as alias</strong> for shorter names.'},
+{n:4,t:'Know key stdlib modules: <strong>math, random, os, sys, datetime, json, re</strong>.'},
+{n:5,t:'Create own modules as <strong>.py files</strong>.'},
+{n:6,t:'Use <strong>__name__ == "__main__"</strong> guard.'},
+{n:7,t:'Explore modules with <strong>dir(module)</strong>.'},
+{n:8,t:'Know <strong>packages</strong> are directories with __init__.py.'},
+{n:9,t:'Install third-party packages with <strong>pip install</strong>.'},
+{n:10,t:'Understand <strong>sys.path</strong> — where Python looks for modules.'},
+],
+problems:[
+{q:"What does 'import math as m' allow?",choices:['Only math functions','Access math with alias m','Import m module','Error'],ans:1,exp:"'as' creates alias. math.sqrt(4) becomes m.sqrt(4)."},
+{q:"What does 'from math import sqrt' do?",choices:['Imports everything','Only imports sqrt','Copies math','Renames math'],ans:1,exp:'from x import y imports ONLY y. Use sqrt() directly without math. prefix.'},
+{q:"What does __name__ == '__main__' check?",choices:['If main() exists','If file is run directly','If name variable exists','If file is main.py'],ans:1,exp:"__name__ is '__main__' when run directly. When imported, it's the module name."},
+{q:'What does dir(math) do?',choices:['Deletes math','Lists files','Lists all names in math module','Creates directory'],ans:2,exp:'dir(obj) lists all attributes and methods of an object or module.'},
+{q:"What is Python's standard library?",choices:['PyPI packages','Modules included with Python','Your own files','Requires pip'],ans:1,exp:'Standard library = built-in modules: math, os, sys, json, datetime, etc. No installation needed.'},
+{q:'How do you install a package?',choices:['import install pkg','python add pkg','pip install pkg','module install pkg'],ans:2,exp:'pip is Python\'s package manager. pip install requests, pip install numpy, etc.'},
+{q:'What is a Python package?',choices:['A single .py file','Directory with __init__.py containing modules','Compressed module','pip installation'],ans:1,exp:'A package is a directory of related modules. Must contain __init__.py.'},
+{q:'Which module generates random numbers?',choices:['math','numbers','random','rand'],ans:2,exp:'random module: randint(), random(), choice(), shuffle().'},
+{q:'What does sys.path contain?',choices:['System commands','Python version','Directories Python searches for modules','Current path'],ans:2,exp:'sys.path is a list of directories where Python looks for modules.'},
+{q:'Correct use of pi from math?',choices:['import math.pi','from math import PI','import math; print(math.pi)','pi = math()'],ans:2,exp:'math.pi (lowercase). Or: from math import pi.'},
+]},
+
+{id:'tryexcept',section:'Advanced Tools',icon:'🛡️',title:'Python Try...Except',color:'#ef4444',
+desc:'Exception handling prevents crashes. Python\'s try/except/else/finally lets you handle errors gracefully, log problems, and ensure cleanup always runs — even when things go wrong.',
+concepts:[
+{name:'try/except/finally',explain:'try = risky code. except = handle error. finally = ALWAYS runs.',
+code:`<span class="kw">try</span>:\n    x = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Number: "</span>))\n    result = <span class="nm">10</span> / x\n<span class="kw">except</span> <span class="cls">ValueError</span>:\n    <span class="fn">print</span>(<span class="st">"Not a number!"</span>)\n<span class="kw">except</span> <span class="cls">ZeroDivisionError</span>:\n    <span class="fn">print</span>(<span class="st">"Can't divide by zero!"</span>)\n<span class="kw">except</span> <span class="cls">Exception</span> <span class="kw">as</span> e:\n    <span class="fn">print</span>(<span class="st">f"Error: {e}"</span>)\n<span class="kw">else</span>:\n    <span class="fn">print</span>(<span class="st">"Success!"</span>)      <span class="cm"># no exception\n</span><span class="kw">finally</span>:\n    <span class="fn">print</span>(<span class="st">"Always runs"</span>)   <span class="cm"># ALWAYS`},
+{name:'raise & custom exceptions',explain:'Raise exceptions yourself. Create custom exceptions by inheriting Exception.',
+code:`<span class="kw">raise</span> <span class="cls">ValueError</span>(<span class="st">"Must be positive"</span>)\n\n<span class="cm"># Custom exception</span>\n<span class="kw">class</span> <span class="cls">TooYoungError</span>(<span class="cls">Exception</span>):\n    <span class="kw">pass</span>\n\n<span class="kw">if</span> age < <span class="nm">18</span>:\n    <span class="kw">raise</span> <span class="cls">TooYoungError</span>(<span class="st">"Must be 18+"</span>)`},
+],
+objectives:[
+{n:1,t:'Use <strong>try/except</strong> to catch exceptions.'},
+{n:2,t:'Catch <strong>specific exception types</strong>.'},
+{n:3,t:'Use <strong>except Exception as e</strong> to access the message.'},
+{n:4,t:'Use <strong>else</strong> — runs only when NO exception occurred.'},
+{n:5,t:'Use <strong>finally</strong> — ALWAYS runs, for cleanup.'},
+{n:6,t:'Use <strong>raise</strong> to throw your own exceptions.'},
+{n:7,t:'Know common exceptions: <strong>ValueError, TypeError, KeyError, IndexError, FileNotFoundError, ZeroDivisionError</strong>.'},
+{n:8,t:'Create <strong>custom exceptions</strong> by inheriting from Exception.'},
+{n:9,t:'Understand exception hierarchy: <strong>BaseException → Exception → specific</strong>.'},
+{n:10,t:'Know <strong>EAFP</strong> (Easier to Ask Forgiveness than Permission).'},
+],
+problems:[
+{q:'What does finally guarantee?',choices:['Runs if no exception','Runs only on exception','Always runs','Hides exceptions'],ans:2,exp:'finally ALWAYS executes — exception or not. Used for cleanup like closing files.'},
+{q:'What does the else clause in try/except do?',choices:['Runs on exception','Runs when NO exception','Always runs','Optional message'],ans:1,exp:'else runs ONLY when try block succeeds without any exception.'},
+{q:"What exception does int('abc') raise?",choices:['TypeError','ValueError','SyntaxError','ParseError'],ans:1,exp:"'abc' is not a valid integer → ValueError."},
+{q:'How do you access the exception message?',code:`try:\n    x = 1/0\nexcept ZeroDivisionError as e:\n    print(e)`,choices:['ZeroDivisionError','e','error','exception'],ans:1,exp:"'as e' binds exception to e. print(e) shows the message."},
+{q:'What does raise ValueError("msg") do?',choices:['Prints error','Terminates Python','Creates and throws ValueError','Imports ValueError'],ans:2,exp:'raise creates and throws an exception immediately.'},
+{q:'Difference: ValueError vs TypeError?',choices:["Same","ValueError: right type wrong value; TypeError: wrong operation for type","TypeError: wrong value; ValueError: wrong operation","No difference"],ans:1,exp:"ValueError: valid type but wrong value (int('abc')). TypeError: operation not valid for type ('a'+1)."},
+{q:'What error does d["b"] raise when "b" not in dict?',choices:['ValueError','IndexError','KeyError','AttributeError'],ans:2,exp:'Missing dict key → KeyError. Use .get() for safe access.'},
+{q:'Can you have multiple except clauses?',choices:['No','Yes, for different types','Max two','Only with else'],ans:1,exp:'Yes! Multiple except clauses for different exception types. Put specific before general.'},
+{q:'Which catches ALL standard exceptions?',choices:['Exception','BaseException','Error','AllException'],ans:0,exp:'except Exception catches all standard exceptions. BaseException is broader (includes SystemExit, KeyboardInterrupt).'},
+{q:'What is EAFP?',choices:['Error and Fallback Processing','Easier to Ask Forgiveness than Permission','Early Application Fault Prevention','Exception Avoidance First'],ans:1,exp:"EAFP = try to do it, handle errors if they occur. Python's preferred style over checking before acting (LBYL)."},
+]},
+
+{id:'userinput',section:'Advanced Tools',icon:'⌨️',title:'Python User Input',color:'#a855f7',
+desc:'input() is Python\'s built-in for reading user input from the keyboard. It always returns a string — remember to cast for numeric operations. Combine with try/except for bulletproof input validation.',
+concepts:[
+{name:'input() Basics',explain:'input() pauses, waits, returns string. Always cast for numbers.',
+code:`name = <span class="fn">input</span>(<span class="st">"Enter your name: "</span>)\n<span class="fn">print</span>(<span class="st">f"Hello, {name}!"</span>)\n\n<span class="cm"># ALWAYS returns string!</span>\nage = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Enter age: "</span>))\nscore = <span class="fn">float</span>(<span class="fn">input</span>(<span class="st">"Enter score: "</span>))`},
+{name:'Validated Input',explain:'Loop until valid. Handle errors gracefully.',
+code:`<span class="kw">while</span> <span class="kw">True</span>:\n    <span class="kw">try</span>:\n        age = <span class="fn">int</span>(<span class="fn">input</span>(<span class="st">"Enter age: "</span>))\n        <span class="kw">if</span> age < <span class="nm">0</span>:\n            <span class="fn">print</span>(<span class="st">"Age can't be negative"</span>)\n            <span class="kw">continue</span>\n        <span class="kw">break</span>\n    <span class="kw">except</span> <span class="cls">ValueError</span>:\n        <span class="fn">print</span>(<span class="st">"Please enter a number"</span>)\n<span class="fn">print</span>(<span class="st">f"Age: {age}"</span>)`},
+],
+objectives:[
+{n:1,t:'Use <strong>input("prompt")</strong> to read user input.'},
+{n:2,t:'Know input() <strong>always returns a string</strong>.'},
+{n:3,t:'Cast input: <strong>int(input())</strong>, <strong>float(input())</strong>.'},
+{n:4,t:'Use <strong>while + try/except</strong> for validated input.'},
+{n:5,t:'Provide meaningful <strong>prompt messages</strong>.'},
+{n:6,t:'Use <strong>strip()</strong> to remove accidental whitespace from input.'},
+{n:7,t:'Validate input <strong>range and content</strong>.'},
+{n:8,t:'Use <strong>split()</strong> to get multiple values from one input.'},
+{n:9,t:'Know input() blocks <strong>until user presses Enter</strong>.'},
+{n:10,t:'Handle <strong>EOFError</strong> for non-interactive environments.'},
+],
+problems:[
+{q:'What type does input() always return?',choices:['int','float','str','depends'],ans:2,exp:'input() ALWAYS returns a string, regardless of what the user types.'},
+{q:'How do you get an integer from input?',choices:["int = input()","int(input('Enter: '))","input(int('Enter: '))","num.input()"],ans:1,exp:"Wrap input() with int(): int(input('Enter: ')). This casts the string to int."},
+{q:'What does this input.strip() do?',choices:["Deletes input","Removes leading/trailing whitespace","Removes all spaces","Splits input"],ans:1,exp:"strip() removes leading/trailing whitespace. Useful when user accidentally adds spaces."},
+{q:'How do you get multiple values in one input?',code:`a, b = input("Two nums: ").split()`,choices:['Error','Gets two values','Gets one value','Requires two inputs'],ans:1,exp:".split() splits input string on whitespace. a, b = unpacks two values."},
+{q:'What error does int(input()) raise for "abc"?',choices:['TypeError','ValueError','InputError','SyntaxError'],ans:1,exp:"int('abc') raises ValueError. Always use try/except around input casting."},
+{q:'Best pattern for safe numeric input?',choices:['if valid: use','while True: try/except/break','for i in range(3):','try once else default'],ans:1,exp:'while True with try/except/break: keep asking until valid input received.'},
+{q:'What does input() display?',code:`name = input("Enter name: ")`,choices:['Nothing','Enter name: (as prompt)','Enter name: and waits','Returns "Enter name: "'],ans:1,exp:'The string argument to input() is displayed as a prompt before waiting for input.'},
+{q:'How to get float from input?',choices:["float = input()","float(input('Value: '))","input.float()","(float)input()"],ans:1,exp:"float(input('Value: ')) casts input string to float."},
+{q:'What does input() do when called?',choices:['Returns immediately','Blocks until Enter pressed','Reads from file','Generates random input'],ans:1,exp:'input() pauses program execution until user types something and presses Enter.'},
+{q:'How to convert input to list of ints?',code:`nums = list(map(int, input().split()))`,choices:['Error','Converts space-separated numbers to list of ints','Returns list of strings','Requires multiple lines'],ans:1,exp:'input().split() splits on spaces. map(int, ...) converts each to int. list() collects them.'},
+]},
+
+// ── SECTION 7: OOP
+{id:'oop',section:'Object-Oriented Python',icon:'🏗️',title:'Python OOP Concepts',color:'#22c55e',
+desc:'Object-Oriented Programming models real-world entities as objects with data (attributes) and behavior (methods). Python supports 4 OOP pillars: Encapsulation, Inheritance, Polymorphism, and Abstraction.',
+concepts:[
+{name:'OOP Pillars',explain:'4 pillars of OOP — every Python class can implement all of them.',
+code:`<span class="cm"># Encapsulation: bundle data + methods</span>\n<span class="cm"># Inheritance: child class gets parent features</span>\n<span class="cm"># Polymorphism: same interface, different behavior</span>\n<span class="cm"># Abstraction: hide complexity, show interface\n\n</span><span class="kw">class</span> <span class="cls">Animal</span>:\n    <span class="kw">def</span> <span class="fn">speak</span>(self):\n        <span class="kw">pass</span>   <span class="cm"># abstract method</span>`},
+{name:'Class vs Instance',explain:'Class is the blueprint. Instance is a specific object made from it.',
+code:`<span class="kw">class</span> <span class="cls">Car</span>:\n    wheels = <span class="nm">4</span>   <span class="cm"># class attribute (shared)\n\n    </span><span class="kw">def</span> <span class="fn">__init__</span>(self, brand):\n        self.brand = brand   <span class="cm"># instance attribute\n\nc1 = <span class="cls">Car</span>(<span class="st">"Toyota"</span>)\nc2 = <span class="cls">Car</span>(<span class="st">"Honda"</span>)\n<span class="fn">print</span>(<span class="cls">Car</span>.wheels)    <span class="cm"># 4 (class)\n</span><span class="fn">print</span>(c1.brand)     <span class="cm"># Toyota (instance)`},
+],
+objectives:[
+{n:1,t:'Understand the <strong>4 OOP pillars</strong>: Encapsulation, Inheritance, Polymorphism, Abstraction.'},
+{n:2,t:'Distinguish <strong>class</strong> (blueprint) from <strong>instance</strong> (specific object).'},
+{n:3,t:'Know the difference between <strong>class attributes</strong> (shared) and <strong>instance attributes</strong> (per-object).'},
+{n:4,t:'Use <strong>__init__</strong> to initialize object state.'},
+{n:5,t:'Understand <strong>self</strong> — refers to the instance itself.'},
+{n:6,t:'Know that <strong>methods are functions</strong> defined inside a class.'},
+{n:7,t:'Use <strong>inheritance</strong> to reuse and extend functionality.'},
+{n:8,t:'Understand <strong>polymorphism</strong> — same method name, different behavior.'},
+{n:9,t:'Use <strong>encapsulation</strong> to protect data with private attributes.'},
+{n:10,t:'Know <strong>special methods</strong>: __str__, __repr__, __len__, __eq__.'},
+],
+problems:[
+{q:'What is a class?',choices:['A specific object','A blueprint for objects','A function','A module'],ans:1,exp:'A class is a blueprint/template for creating objects. It defines attributes and methods.'},
+{q:'What is an instance?',choices:['The class itself','A copy of the class','A specific object created from a class','A class method'],ans:2,exp:'An instance is a concrete object created from a class using the constructor.'},
+{q:'What does self refer to?',choices:['The class','The method','The current instance','Python itself'],ans:2,exp:'self is the first parameter of methods and refers to the specific instance the method is called on.'},
+{q:'What is encapsulation?',choices:['Hiding the class','Bundling data and methods, controlling access','Inheriting from a parent','Same method different behavior'],ans:1,exp:'Encapsulation bundles attributes and methods together and controls access to internal data.'},
+{q:'What is inheritance?',choices:['Copying a class','Child class getting parent attributes and methods','Private attributes','Same method names'],ans:1,exp:'Inheritance: child class (subclass) automatically gets all attributes and methods of parent class.'},
+{q:'What is polymorphism?',choices:['Many classes','Same interface, different implementations','Multiple inheritance','Private methods'],ans:1,exp:'Polymorphism: different classes can have methods with the same name but different behavior.'},
+{q:'What is a class attribute vs instance attribute?',choices:['No difference','Class attr is shared by all instances; instance attr is per object','Instance attr is shared','Class attr changes per object'],ans:1,exp:'Class attributes are shared by all instances. Instance attributes (set in __init__) are unique per object.'},
+{q:'What does __str__ do?',choices:['Deletes object','Converts to int','Returns string representation for print()','Compares objects'],ans:2,exp:'__str__ defines what print(obj) shows. Without it, you get <ClassName object at 0x...>.'},
+{q:'What is abstraction?',choices:['Hiding implementations, showing only interface','Multiple inheritance','Same method different behavior','Bundling data'],ans:0,exp:'Abstraction hides complex internal details and exposes only what\'s necessary to the user.'},
+{q:'What are the 4 OOP pillars?',choices:['Functions, loops, classes, modules','Encapsulation, Inheritance, Polymorphism, Abstraction','Private, Public, Protected, Static','Attributes, Methods, Classes, Objects'],ans:1,exp:'The 4 pillars: Encapsulation (bundle+protect), Inheritance (reuse), Polymorphism (same name, different behavior), Abstraction (hide complexity).'},
+]},
+
+{id:'classes',section:'Object-Oriented Python',icon:'🏭',title:'Python Classes & Objects',color:'#3572A5',
+desc:'Classes are Python\'s way to create custom data types. They package data (attributes) and behavior (methods) together. Every Python object is an instance of a class.',
+concepts:[
+{name:'__init__ and self',explain:'__init__ runs when object is created. self is the instance.',
+code:`<span class="kw">class</span> <span class="cls">Person</span>:\n    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, age):\n        self.name = name   <span class="cm"># instance attribute</span>\n        self.age = age\n\n    <span class="kw">def</span> <span class="fn">greet</span>(self):\n        <span class="kw">return</span> <span class="st">f"Hi, I'm {self.name}, {self.age}"</span>\n\np = <span class="cls">Person</span>(<span class="st">"Alice"</span>, <span class="nm">30</span>)\n<span class="fn">print</span>(p.<span class="fn">greet</span>())   <span class="cm"># Hi, I'm Alice, 30`},
+{name:'Class methods & properties',explain:'@classmethod for class-level methods. @property for computed attributes.',
+code:`<span class="kw">class</span> <span class="cls">Circle</span>:\n    PI = <span class="nm">3.14159</span>  <span class="cm"># class attribute\n\n    </span><span class="kw">def</span> <span class="fn">__init__</span>(self, radius):\n        self.radius = radius\n\n    <span class="dec">@property</span>\n    <span class="kw">def</span> <span class="fn">area</span>(self):\n        <span class="kw">return</span> <span class="cls">Circle</span>.PI * self.radius ** <span class="nm">2</span>\n\nc = <span class="cls">Circle</span>(<span class="nm">5</span>)\n<span class="fn">print</span>(c.area)   <span class="cm"># 78.53... (like attr, not method!)`},
+],
+objectives:[
+{n:1,t:'Define a class with the <strong>class</strong> keyword.'},
+{n:2,t:'Use <strong>__init__(self, ...)</strong> to initialize instances.'},
+{n:3,t:'Understand <strong>self</strong> as reference to the current instance.'},
+{n:4,t:'Define <strong>instance methods</strong> (first param is self).'},
+{n:5,t:'Set <strong>instance attributes</strong> with self.name = value.'},
+{n:6,t:'Use <strong>class attributes</strong> for data shared by all instances.'},
+{n:7,t:'Use <strong>@classmethod</strong> for methods that access the class.'},
+{n:8,t:'Use <strong>@staticmethod</strong> for utility methods.'},
+{n:9,t:'Use <strong>@property</strong> for computed attributes accessed like variables.'},
+{n:10,t:'Implement <strong>__str__</strong> for human-readable representation.'},
+],
+problems:[
+{q:'What does __init__ do?',choices:['Destroys the object','Initializes object when created','Imports module','Defines class name'],ans:1,exp:'__init__ is the constructor — runs automatically when an instance is created with ClassName().'},
+{q:'What is the first parameter of every method?',choices:['this','cls','self','me'],ans:2,exp:"By convention, self is the first parameter. It refers to the instance. Python passes it automatically."},
+{q:'What does this print?',code:`class Dog:\n    def __init__(self, name):\n        self.name = name\n    def bark(self):\n        return f"{self.name} says Woof!"\nd = Dog("Rex")\nprint(d.bark())`,choices:['Woof!','Rex says Woof!','Dog says Woof!','Error'],ans:1,exp:"self.name = 'Rex'. bark() returns 'Rex says Woof!'."},
+{q:'What is a class attribute?',choices:['Attribute inside __init__','Attribute defined at class level, shared by all instances','Private attribute','Method'],ans:1,exp:'Class attributes are defined directly in the class body (not in __init__). Shared by all instances.'},
+{q:'What does @property do?',choices:['Makes attribute private','Allows method to be called like an attribute','Makes it a class method','Deletes attribute'],ans:1,exp:'@property decorator allows a method to be accessed like an attribute — no parentheses needed.'},
+{q:'How do you create an instance of a class?',code:`class Cat:\n    pass`,choices:['Cat.new()','Cat.create()','Cat()','new Cat()'],ans:2,exp:'Create instances by calling the class: Cat(). This triggers __init__.'},
+{q:'What does __str__ define?',choices:['The class name','String shown by print()','How to delete object','Comparison behavior'],ans:1,exp:'__str__ returns a human-readable string. Called by print() and str().'},
+{q:'What is the difference between method and function?',choices:['No difference','Method is in a class, function is standalone','Function is in a class','Method has no parameters'],ans:1,exp:'A method is a function defined inside a class. First parameter is self (instance).'},
+{q:'What does @classmethod receive as first argument?',choices:['self (instance)','cls (the class itself)','Nothing','args'],ans:1,exp:'@classmethod methods receive the class itself (cls) as first argument, not an instance.'},
+{q:'What does @staticmethod allow?',choices:['Access class attributes','No self or cls — utility function in class namespace','Access all instances','Delete instances'],ans:1,exp:'@staticmethod defines utility functions in a class namespace. No self or cls parameter needed.'},
+]},
+
+{id:'inheritance',section:'Object-Oriented Python',icon:'🧬',title:'Inheritance & Polymorphism',color:'#a855f7',
+desc:'Inheritance lets a child class reuse and extend a parent class. Polymorphism means different classes can respond to the same method name differently. These two pillars reduce code duplication dramatically.',
+concepts:[
+{name:'Inheritance',explain:'Child class inherits all parent attributes and methods. super() calls parent.',
+code:`<span class="kw">class</span> <span class="cls">Animal</span>:\n    <span class="kw">def</span> <span class="fn">__init__</span>(self, name):\n        self.name = name\n    <span class="kw">def</span> <span class="fn">speak</span>(self):\n        <span class="kw">return</span> <span class="st">"..."</span>\n\n<span class="kw">class</span> <span class="cls">Dog</span>(<span class="cls">Animal</span>):\n    <span class="kw">def</span> <span class="fn">speak</span>(self):     <span class="cm"># override!</span>\n        <span class="kw">return</span> <span class="st">f"{self.name} says Woof!"</span>\n\n<span class="kw">class</span> <span class="cls">Cat</span>(<span class="cls">Animal</span>):\n    <span class="kw">def</span> <span class="fn">speak</span>(self):\n        <span class="kw">return</span> <span class="st">f"{self.name} says Meow!"</span>`},
+{name:'super() & Polymorphism',explain:'super() calls parent class. Polymorphism: same method, different behavior.',
+code:`<span class="kw">class</span> <span class="cls">ElectricCar</span>(<span class="cls">Car</span>):\n    <span class="kw">def</span> <span class="fn">__init__</span>(self, brand, battery):\n        <span class="fn">super</span>().__init__(brand)   <span class="cm"># call parent</span>\n        self.battery = battery\n\n<span class="cm"># Polymorphism in action</span>\nanimals = [<span class="cls">Dog</span>(<span class="st">"Rex"</span>), <span class="cls">Cat</span>(<span class="st">"Whiskers"</span>)]\n<span class="kw">for</span> a <span class="kw">in</span> animals:\n    <span class="fn">print</span>(a.<span class="fn">speak</span>())   <span class="cm"># each responds differently`},
+],
+objectives:[
+{n:1,t:'Create a <strong>child class</strong>: <code>class Child(Parent):</code>.'},
+{n:2,t:'Child class <strong>inherits</strong> all parent attributes and methods.'},
+{n:3,t:'<strong>Override</strong> parent methods by redefining them in the child.'},
+{n:4,t:'Use <strong>super()</strong> to call parent class methods.'},
+{n:5,t:'Use <strong>super().__init__()</strong> to initialize parent state.'},
+{n:6,t:'Understand <strong>polymorphism</strong>: same method name, different behavior.'},
+{n:7,t:'Know Python supports <strong>multiple inheritance</strong>.'},
+{n:8,t:'Use <strong>isinstance(obj, Class)</strong> to check type.'},
+{n:9,t:'Use <strong>issubclass(Child, Parent)</strong> to check relationship.'},
+{n:10,t:'Understand the <strong>MRO (Method Resolution Order)</strong>.'},
+],
+problems:[
+{q:'How do you define a child class?',choices:['class Child: Parent','class Child(Parent):','class Child extends Parent:','class Child inherits Parent:'],ans:1,exp:'Python inheritance syntax: class Child(Parent):. The parent class goes in parentheses.'},
+{q:'What does a child class automatically get?',choices:['Nothing','Only methods','All parent attributes and methods','Only attributes'],ans:2,exp:'Child inherits ALL attributes and methods of the parent class automatically.'},
+{q:'What does super() do?',choices:['Calls the child class','Calls the parent class','Creates new instance','Deletes parent'],ans:1,exp:'super() returns a proxy object for the parent class. Use super().__init__() to run parent constructor.'},
+{q:'What is method overriding?',choices:['Deleting a method','Redefining parent method in child class','Adding new method','Calling parent method'],ans:1,exp:'Method overriding: child class redefines a method with same name. The child version is used.'},
+{q:'What is polymorphism?',choices:['Multiple classes','Same method name, different behavior in different classes','Inheriting multiple parents','Private methods'],ans:1,exp:'Polymorphism: Dog.speak() and Cat.speak() have same name but different implementations.'},
+{q:'What does isinstance(Dog("Rex"), Animal) return?',choices:['True','False','Error','Dog'],ans:0,exp:'Dog inherits from Animal. So a Dog IS-A Animal. isinstance returns True.'},
+{q:'What does issubclass(Dog, Animal) return?',choices:['True','False','Error','None'],ans:0,exp:'Dog is a subclass of Animal → issubclass returns True.'},
+{q:'What is multiple inheritance?',choices:['class Child(Parent1, Parent2):','A class with many methods','Deep inheritance chain','Inheriting attributes only'],ans:0,exp:'Multiple inheritance: class Child(Parent1, Parent2). Child gets features of both parents.'},
+{q:'What is MRO?',choices:['Module Resolution Order','Method Resolution Order — how Python finds methods in inheritance chain','Multi-class Reference Object','Main Reference Object'],ans:1,exp:'MRO (Method Resolution Order) defines the order Python searches classes when looking for a method. Use ClassName.__mro__ to see it.'},
+{q:'What does this print?',code:`class A:\n    def hello(self):\n        return "Hello from A"\nclass B(A):\n    def hello(self):\n        return "Hello from B"\nb = B()\nprint(b.hello())`,choices:['Hello from A','Hello from B','Error','Hello from A Hello from B'],ans:1,exp:"B overrides hello(). b.hello() uses B's version → 'Hello from B'."},
+]},
+
+{id:'encapsulation',section:'Object-Oriented Python',icon:'🔐',title:'Encapsulation',color:'#f97316',
+desc:'Encapsulation hides internal implementation details and controls access to data. Python uses naming conventions for private and protected attributes, plus properties for controlled access.',
+concepts:[
+{name:'Private & Protected Attributes',explain:'_ = protected (convention). __ = private (name mangling).',
+code:`<span class="kw">class</span> <span class="cls">BankAccount</span>:\n    <span class="kw">def</span> <span class="fn">__init__</span>(self, balance):\n        self.__balance = balance    <span class="cm"># private\n\n    </span><span class="kw">def</span> <span class="fn">deposit</span>(self, amount):\n        <span class="kw">if</span> amount > <span class="nm">0</span>:\n            self.__balance += amount\n\n    <span class="kw">def</span> <span class="fn">get_balance</span>(self):\n        <span class="kw">return</span> self.__balance\n\nacc = <span class="cls">BankAccount</span>(<span class="nm">1000</span>)\n<span class="cm"># acc.__balance → AttributeError!\n</span>acc.<span class="fn">deposit</span>(<span class="nm">500</span>)\n<span class="fn">print</span>(acc.<span class="fn">get_balance</span>())   <span class="cm"># 1500`},
+{name:'@property getters/setters',explain:'Use @property and @attr.setter for controlled attribute access.',
+code:`<span class="kw">class</span> <span class="cls">Temperature</span>:\n    <span class="kw">def</span> <span class="fn">__init__</span>(self, celsius):\n        self.__celsius = celsius\n\n    <span class="dec">@property</span>\n    <span class="kw">def</span> <span class="fn">celsius</span>(self):\n        <span class="kw">return</span> self.__celsius\n\n    <span class="dec">@celsius.setter</span>\n    <span class="kw">def</span> <span class="fn">celsius</span>(self, value):\n        <span class="kw">if</span> value < -<span class="nm">273.15</span>:\n            <span class="kw">raise</span> <span class="cls">ValueError</span>(<span class="st">"Too cold!"</span>)\n        self.__celsius = value`},
+],
+objectives:[
+{n:1,t:'Use <strong>_attr</strong> (single underscore) for "protected" by convention.'},
+{n:2,t:'Use <strong>__attr</strong> (double underscore) for "private" via name mangling.'},
+{n:3,t:'Provide <strong>getter methods</strong> for safe read access.'},
+{n:4,t:'Provide <strong>setter methods</strong> with validation.'},
+{n:5,t:'Use <strong>@property</strong> for clean getter syntax.'},
+{n:6,t:'Use <strong>@attr.setter</strong> for clean setter with validation.'},
+{n:7,t:'Understand Python uses <strong>convention not enforcement</strong> for privacy.'},
+{n:8,t:'Know that <strong>name mangling</strong> renames __attr to _ClassName__attr.'},
+{n:9,t:'Design classes so users work with <strong>public interface</strong> only.'},
+{n:10,t:'Use encapsulation to enforce <strong>data validation</strong>.'},
+],
+problems:[
+{q:'What does __ prefix do to an attribute?',choices:['Makes it public','Deletes it','Applies name mangling (private convention)','Makes it a method'],ans:2,exp:'__ prefix applies name mangling: __attr becomes _ClassName__attr. Prevents accidental access from outside.'},
+{q:'What does _ prefix mean?',choices:['Private — cannot access','Protected by convention — should not access from outside','Public special attribute','Class attribute'],ans:1,exp:'Single _ is a convention meaning "internal use" or "protected". Python does NOT enforce it.'},
+{q:'What does @property allow?',choices:['Make method private','Access method like an attribute','Make class attribute','Delete attribute'],ans:1,exp:'@property lets you access a method as if it were a plain attribute — no parentheses needed.'},
+{q:'What does @name.setter allow?',choices:['Delete the property','Set a property value with validation logic','Make property read-only','Create new property'],ans:1,exp:'@name.setter defines the assignment behavior, allowing validation before setting.'},
+{q:'What happens when you access a private attribute from outside?',code:`class A:\n    def __init__(self):\n        self.__x = 5\na = A()\nprint(a.__x)`,choices:['5','None','AttributeError','0'],ans:2,exp:'__x is mangled to _A__x. Accessing a.__x raises AttributeError. Access via a._A__x works (but don\'t!).'},
+{q:'What is the purpose of encapsulation?',choices:['Make code shorter','Control access to data and enforce valid state','Inherit features','Create many objects'],ans:1,exp:'Encapsulation controls HOW data is accessed/modified — enforcing validation and hiding implementation details.'},
+{q:'How does Python enforce private attributes?',choices:['Strictly enforced','Name mangling convention only','Password protected','Compile-time check'],ans:1,exp:'Python uses name mangling for __ attributes but does NOT truly enforce privacy. It\'s convention-based.'},
+{q:'What is a getter method?',choices:['Method that sets value','Method that returns private value','Class method','Static method'],ans:1,exp:'A getter returns the value of a private attribute: def get_balance(self): return self.__balance.'},
+{q:'When should you use @property?',choices:['Always','When you need computed attributes or validation on access','Never — use direct access','Only for private attributes'],ans:1,exp:'Use @property when attribute access should trigger computation or validation, while keeping clean obj.attr syntax.'},
+{q:'How do you define a read-only property?',choices:['Add @readonly','Define @property but no @attr.setter','Use __attr only','Add final keyword'],ans:1,exp:'Define @property without @attr.setter. Attempting to set the value raises AttributeError.'},
+]},
+
+{id:'innerclasses',section:'Object-Oriented Python',icon:'🪆',title:'Python Inner Classes',color:'#06b6d4',
+desc:'Inner classes (nested classes) are defined inside another class. They logically group related classes, keep the outer namespace clean, and are often used for related data structures.',
+concepts:[
+{name:'Defining Inner Classes',explain:'Class inside class. Access the inner class via outer class or instance.',
+code:`<span class="kw">class</span> <span class="cls">Outer</span>:\n    <span class="kw">class</span> <span class="cls">Inner</span>:\n        <span class="kw">def</span> <span class="fn">message</span>(self):\n            <span class="kw">return</span> <span class="st">"I'm the inner class"</span>\n\n    <span class="kw">def</span> <span class="fn">get_inner</span>(self):\n        <span class="kw">return</span> self.<span class="cls">Inner</span>()\n\nouter = <span class="cls">Outer</span>()\ninner = outer.<span class="fn">get_inner</span>()\n<span class="fn">print</span>(inner.<span class="fn">message</span>())\n\n<span class="cm"># Or directly:</span>\ni2 = <span class="cls">Outer</span>.<span class="cls">Inner</span>()\n<span class="fn">print</span>(i2.<span class="fn">message</span>())`},
+{name:'Practical Use',explain:'Inner classes for related data structures, like a Node inside LinkedList.',
+code:`<span class="kw">class</span> <span class="cls">LinkedList</span>:\n    <span class="kw">class</span> <span class="cls">Node</span>:         <span class="cm"># inner class</span>\n        <span class="kw">def</span> <span class="fn">__init__</span>(self, data):\n            self.data = data\n            self.next = <span class="kw">None</span>\n\n    <span class="kw">def</span> <span class="fn">__init__</span>(self):\n        self.head = <span class="kw">None</span>\n\n    <span class="kw">def</span> <span class="fn">add</span>(self, data):\n        self.head = self.<span class="cls">Node</span>(data)`},
+],
+objectives:[
+{n:1,t:'Define a class <strong>inside another class</strong>.'},
+{n:2,t:'Access inner class as <strong>Outer.Inner()</strong>.'},
+{n:3,t:'Create inner instance from outer method.'},
+{n:4,t:'Understand inner class does NOT automatically access outer attributes.'},
+{n:5,t:'Use inner classes to <strong>group related concepts</strong>.'},
+{n:6,t:'Know inner classes keep the <strong>outer namespace clean</strong>.'},
+{n:7,t:'Use pattern: <strong>data structure with helper Node class</strong>.'},
+{n:8,t:'Know inner class can be public or private (__Inner).'},
+{n:9,t:'Understand inner classes create a <strong>logical namespace</strong>.'},
+{n:10,t:'Know that <strong>inner classes are rarely needed</strong> — use when it clarifies design.'},
+],
+problems:[
+{q:'How do you access an inner class directly?',choices:['Inner()','Outer.Inner()','inner.Outer()','class.inner()'],ans:1,exp:'Access via the outer class name: Outer.Inner(). Or from an instance: self.Inner() inside a method.'},
+{q:'Does inner class automatically access outer attributes?',choices:['Yes, always','No, not automatically','Only class attributes','Only private attributes'],ans:1,exp:'Inner classes do NOT automatically access outer class attributes. They need a reference to the outer instance.'},
+{q:'What is the main benefit of inner classes?',choices:['Better performance','Logical grouping, cleaner namespace','Required for inheritance','Allows private methods'],ans:1,exp:'Inner classes logically group related classes and keep the outer namespace cleaner.'},
+{q:'What does this print?',code:`class Outer:\n    class Inner:\n        val = 42\nprint(Outer.Inner.val)`,choices:['42','Error','None','Outer.Inner'],ans:0,exp:'Outer.Inner.val accesses class attribute val of inner class. Prints 42.'},
+{q:'When would you use an inner class?',choices:['Always','When inner class only makes sense in context of outer class','Never','For all data classes'],ans:1,exp:'Use inner classes when the inner class logically belongs to and is used only by the outer class (e.g., Node inside LinkedList).'},
+{q:'How do you make an inner class private?',choices:['private class Inner:','class _Inner: or class __Inner:','@private class Inner:','def Inner():'],ans:1,exp:'Use _ or __ prefix: class _Inner: (protected) or class __Inner: (private by convention).'},
+{q:'What does this create?',code:`class Book:\n    class Author:\n        def __init__(self, name):\n            self.name = name`,choices:['Error','A Book with an Author nested class','Two separate classes','A Book subclass'],ans:1,exp:'Book has an inner class Author. Access with Book.Author("Name").'},
+{q:'Can an inner class inherit from the outer class?',choices:['No','Yes, class Inner(Outer): inside Outer','Only with super()','Only in Python 3.10+'],ans:1,exp:'Yes! class Inner(Outer): inside Outer creates an inner class that inherits from the outer class.'},
+{q:'What is the key difference between inner class and nested function?',choices:['No difference','Inner class creates objects; nested function is just a function','Nested function creates objects','Inner class cannot have methods'],ans:1,exp:'Inner classes are full class definitions that can be instantiated. Nested functions are just functions defined inside another function.'},
+{q:'Why is Node often defined as an inner class of LinkedList?',choices:['Required by Python','Node only makes sense as part of LinkedList structure','Better performance','Allows multiple nodes'],ans:1,exp:'Node is an implementation detail of LinkedList. Making it inner keeps the structure together and hides Node from the public API.'},
+]},
+
+// ── SECTION 8: FILE HANDLING
+{id:'filehandling',section:'File Handling',icon:'🗂️',title:'Python File Handling',color:'#22c55e',
+desc:'Python\'s built-in file handling capabilities let you read, write, and manage files. The with statement ensures files are properly closed even if errors occur — always use it.',
+concepts:[
+{name:'Opening Files with with',explain:'with open() automatically closes the file. Mode: r (read), w (write), a (append).',
+code:`<span class="cm"># Reading a file</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.txt"</span>, <span class="st">"r"</span>) <span class="kw">as</span> f:\n    content = f.read()     <span class="cm"># entire file as string</span>\n    <span class="cm"># or: lines = f.readlines()  # list of lines</span>\n    <span class="cm"># or: for line in f:  # iterate lines\n\n</span><span class="cm"># Writing (overwrites!)</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"out.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:\n    f.write(<span class="st">"Hello, file!"</span>)\n\n<span class="cm"># Appending</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"log.txt"</span>, <span class="st">"a"</span>) <span class="kw">as</span> f:\n    f.write(<span class="st">"New log entry\n"</span>)`},
+{name:'File Modes & os module',explain:'All file modes and using os for file operations.',
+code:`<span class="kw">import</span> os\n\n<span class="cm"># Check if file exists</span>\n<span class="kw">if</span> os.path.exists(<span class="st">"file.txt"</span>):\n    os.remove(<span class="st">"file.txt"</span>)   <span class="cm"># delete\n\n</span><span class="fn">print</span>(os.getcwd())           <span class="cm"># current directory</span>\n<span class="fn">print</span>(os.listdir(<span class="st">"."</span>))      <span class="cm"># list files</span>\nos.makedirs(<span class="st">"new_folder"</span>, exist_ok=<span class="kw">True</span>)\n\n<span class="cm"># File modes: r, w, a, r+, w+, rb, wb</span>`},
+],
+objectives:[
+{n:1,t:'Open files with <strong>open(filename, mode)</strong>.'},
+{n:2,t:'Use <strong>with open() as f:</strong> — ensures file is closed automatically.'},
+{n:3,t:'Read with <strong>f.read()</strong> (all), <strong>f.readline()</strong> (one line), <strong>f.readlines()</strong> (list).'},
+{n:4,t:'Write with <strong>f.write(string)</strong>.'},
+{n:5,t:'Know file modes: <strong>r</strong> (read), <strong>w</strong> (write/overwrite), <strong>a</strong> (append), <strong>r+</strong> (read+write).'},
+{n:6,t:'Handle <strong>FileNotFoundError</strong> for missing files.'},
+{n:7,t:'Use <strong>os.path.exists()</strong> to check if file exists.'},
+{n:8,t:'Delete files with <strong>os.remove()</strong>.'},
+{n:9,t:'Use <strong>os.getcwd()</strong>, <strong>os.listdir()</strong>, <strong>os.makedirs()</strong>.'},
+{n:10,t:'Use <strong>rb/wb</strong> modes for binary files.'},
+],
+problems:[
+{q:'Why use "with open()" instead of open()?',choices:['Faster','Automatically closes file even if error occurs','Allows binary mode','Required in Python 3'],ans:1,exp:'"with" statement ensures file.close() is called automatically even if an exception occurs.'},
+{q:'What mode "w" does when file exists?',choices:['Appends to it','Raises error','Overwrites completely','Creates backup'],ans:2,exp:'"w" mode OVERWRITES the existing file completely. Use "a" to append without losing content.'},
+{q:'What does f.readlines() return?',choices:['One line','Entire file as string','List of all lines','Number of lines'],ans:2,exp:'readlines() returns a LIST of all lines, each including the \\n newline character.'},
+{q:'How do you append to a file without overwriting?',choices:['open(f,"w")','open(f,"a")','open(f,"r+")','open(f,"new")'],ans:1,exp:'"a" (append) mode adds to the end of the file without erasing existing content.'},
+{q:'What error occurs when file is not found?',choices:['ValueError','IOError','FileNotFoundError','PathError'],ans:2,exp:'FileNotFoundError is raised when trying to open a non-existent file in read mode.'},
+{q:'How do you check if a file exists?',choices:['file.exists("f.txt")','os.path.exists("f.txt")','Path.check("f.txt")','if "f.txt":'],ans:1,exp:'os.path.exists() returns True if file/directory exists.'},
+{q:'How do you delete a file?',choices:['del "file.txt"','os.delete("file.txt")','os.remove("file.txt")','file.remove("file.txt")'],ans:2,exp:'os.remove(filename) deletes a file. Raises FileNotFoundError if file does not exist.'},
+{q:'What does f.read() return?',choices:['List of lines','Number of bytes','Entire file as one string','File object'],ans:2,exp:'f.read() reads and returns the ENTIRE file content as a single string.'},
+{q:'What mode opens file for both reading and writing?',choices:['rw','r+','both','open2'],ans:1,exp:'"r+" opens file for both reading and writing without truncating (unlike "w").'},
+{q:'What does os.getcwd() return?',choices:['File contents','Current working directory','List of files','File size'],ans:1,exp:'getcwd() = "get current working directory". Returns the path of the directory Python is running in.'},
+]},
+
+{id:'readfiles',section:'File Handling',icon:'📖',title:'Python Read Files',color:'#3572A5',
+desc:'Reading files efficiently is a core skill. Python gives you multiple ways — read all at once, line by line, or in chunks. For large files, iterating line by line is memory-efficient.',
+concepts:[
+{name:'Reading Methods',explain:'read(), readline(), readlines(), or iterate directly.',
+code:`<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"file.txt"</span>) <span class="kw">as</span> f:\n    <span class="cm"># Method 1: all at once</span>\n    content = f.read()\n\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"file.txt"</span>) <span class="kw">as</span> f:\n    <span class="cm"># Method 2: line by line (memory efficient!)</span>\n    <span class="kw">for</span> line <span class="kw">in</span> f:\n        <span class="fn">print</span>(line.strip())   <span class="cm"># strip removes \\n</span>\n\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"file.txt"</span>) <span class="kw">as</span> f:\n    lines = f.readlines()   <span class="cm"># list of lines`},
+{name:'Reading CSV & JSON',explain:'Use csv module for CSV and json module for JSON files.',
+code:`<span class="kw">import</span> csv, json\n\n<span class="cm"># CSV reading</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.csv"</span>) <span class="kw">as</span> f:\n    reader = csv.<span class="fn">DictReader</span>(f)\n    <span class="kw">for</span> row <span class="kw">in</span> reader:\n        <span class="fn">print</span>(row[<span class="st">"name"</span>])\n\n<span class="cm"># JSON reading</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.json"</span>) <span class="kw">as</span> f:\n    data = json.load(f)`},
+],
+objectives:[
+{n:1,t:'Read entire file with <strong>f.read()</strong>.'},
+{n:2,t:'Read single line with <strong>f.readline()</strong>.'},
+{n:3,t:'Read all lines as list with <strong>f.readlines()</strong>.'},
+{n:4,t:'Iterate file <strong>line by line</strong> with for loop (memory efficient).'},
+{n:5,t:'Use <strong>strip()</strong> to remove trailing newlines from lines.'},
+{n:6,t:'Handle <strong>FileNotFoundError</strong> gracefully.'},
+{n:7,t:'Read <strong>CSV files</strong> with the csv module.'},
+{n:8,t:'Read <strong>JSON files</strong> with json.load().'},
+{n:9,t:'Use <strong>seek(0)</strong> to go back to start of file.'},
+{n:10,t:'Specify <strong>encoding</strong> for text files: open(f, encoding="utf-8").'},
+],
+problems:[
+{q:'What is the most memory-efficient way to read a large file?',choices:['f.read()','f.readlines()','for line in f:','f.read(1024)'],ans:2,exp:'Iterating with "for line in f:" reads ONE LINE at a time — never loads entire file into memory.'},
+{q:'What does f.readline() return?',choices:['All lines','First line and advances position','List of lines','File object'],ans:1,exp:'readline() returns the NEXT single line and advances the file pointer. Each call gives next line.'},
+{q:'What does line.strip() do when reading file lines?',choices:['Removes all spaces','Removes leading/trailing whitespace including \\n','Splits line into words','Removes line from file'],ans:1,exp:'strip() removes leading/trailing whitespace including the \\n newline character at end of each line.'},
+{q:'What is default encoding for open()?',choices:['ASCII','UTF-8','System default','Unicode'],ans:2,exp:"open() uses the system's default encoding. Explicitly use encoding='utf-8' for consistency across systems."},
+{q:'What does csv.DictReader return per row?',choices:['Tuple','List','Dictionary with column names as keys','String'],ans:2,exp:'DictReader returns each row as an OrderedDict/dict with column header names as keys.'},
+{q:'How do you go back to start of file?',choices:['f.reset()','f.seek(0)','f.rewind()','f.start()'],ans:1,exp:'seek(0) moves the file pointer to position 0 (beginning). Allows re-reading the file.'},
+{q:'What does json.load(f) do?',choices:['Loads file into memory','Parses JSON file into Python object','Loads JSON string','Creates JSON file'],ans:1,exp:'json.load(file_object) reads and parses a JSON file into a Python dict/list.'},
+{q:'What does f.read() return for binary files opened with "rb"?',choices:['String','bytes object','list of bytes','int'],ans:1,exp:'"rb" mode reads binary files. f.read() returns a bytes object, not a string.'},
+{q:'How do you read only first 100 bytes?',choices:['f.read(100)','f.readline(100)','f[:100]','f.fetch(100)'],ans:0,exp:'f.read(n) reads exactly n bytes/characters. f.read(100) reads the first 100 characters.'},
+{q:'What is the purpose of with statement in file reading?',choices:['Makes reading faster','Ensures file closes even if exception occurs','Required syntax for files','Enables binary mode'],ans:1,exp:'with guarantees the file is properly closed via __exit__ — even if an exception occurs during reading.'},
+]},
+
+{id:'writefiles',section:'File Handling',icon:'✍️',title:'Python Write/Create Files',color:'#eab308',
+desc:'Creating and writing files lets your programs persist data. Master write vs append modes, writing multiple lines efficiently, and using JSON/CSV for structured data.',
+concepts:[
+{name:'Writing Files',explain:'w mode creates or overwrites. a mode appends. writelines() for multiple lines.',
+code:`<span class="cm"># Write (creates or overwrites)</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"output.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:\n    f.write(<span class="st">"Line 1\n"</span>)\n    f.write(<span class="st">"Line 2\n"</span>)\n\n<span class="cm"># writelines — no auto newlines!</span>\nlines = [<span class="st">"a\n"</span>, <span class="st">"b\n"</span>, <span class="st">"c\n"</span>]\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"out.txt"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:\n    f.writelines(lines)\n\n<span class="cm"># Append</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"log.txt"</span>, <span class="st">"a"</span>) <span class="kw">as</span> f:\n    f.write(<span class="st">"New entry\n"</span>)`},
+{name:'Writing JSON & CSV',explain:'Structured data formats for persistence and sharing.',
+code:`<span class="kw">import</span> json, csv\n\ndata = [{<span class="st">"name"</span>:<span class="st">"Alice"</span>, <span class="st">"score"</span>:<span class="nm">95</span>}]\n\n<span class="cm"># JSON write</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.json"</span>, <span class="st">"w"</span>) <span class="kw">as</span> f:\n    json.dump(data, f, indent=<span class="nm">4</span>)\n\n<span class="cm"># CSV write</span>\n<span class="kw">with</span> <span class="fn">open</span>(<span class="st">"data.csv"</span>, <span class="st">"w"</span>, newline=<span class="st">""</span>) <span class="kw">as</span> f:\n    writer = csv.<span class="fn">DictWriter</span>(f, fieldnames=[<span class="st">"name"</span>,<span class="st">"score"</span>])\n    writer.writeheader()\n    writer.writerows(data)`},
+],
+objectives:[
+{n:1,t:'Create or overwrite files with <strong>mode "w"</strong>.'},
+{n:2,t:'Append to existing files with <strong>mode "a"</strong>.'},
+{n:3,t:'Write single string with <strong>f.write()</strong>.'},
+{n:4,t:'Write multiple lines with <strong>f.writelines(list)</strong>.'},
+{n:5,t:'Know f.write() does <strong>not add newlines</strong> automatically.'},
+{n:6,t:'Use <strong>json.dump(data, f, indent=4)</strong> for pretty JSON files.'},
+{n:7,t:'Use <strong>csv.DictWriter</strong> for writing structured CSV.'},
+{n:8,t:'Open CSV files with <strong>newline=""</strong> to prevent double newlines.'},
+{n:9,t:'Use <strong>print(text, file=f)</strong> as alternative to f.write().'},
+{n:10,t:'Handle <strong>PermissionError</strong> when lacking write access.'},
+],
+problems:[
+{q:'What does mode "w" do if file exists?',choices:['Appends to it','Raises error','Overwrites completely','Creates backup'],ans:2,exp:'"w" creates a new file or OVERWRITES existing content completely. All previous data is lost.'},
+{q:'What does mode "a" do if file exists?',choices:['Overwrites','Appends to end','Raises error','Reads file'],ans:1,exp:'"a" opens for appending. New data is added to the END. Existing content is preserved.'},
+{q:'Does f.write() add newline automatically?',choices:['Yes','No — you must add \\n yourself','Only for strings','Only at end of file'],ans:1,exp:'f.write() does NOT add newlines. You must include \\n: f.write("text\\n").'},
+{q:'What does f.writelines(["a","b"]) write?',choices:['a\\nb','ab (no newlines added!!)','a and b on separate lines','["a","b"]'],ans:1,exp:'writelines() writes items with NO automatic newlines. Include \\n in each string: ["a\\n","b\\n"].'},
+{q:'What does json.dump() do?',choices:['Reads JSON file','Writes Python object to JSON file','Dumps to console','Validates JSON'],ans:1,exp:'json.dump(data, file) writes a Python object to a file in JSON format.'},
+{q:'Why open CSV with newline=""?',choices:['Required syntax','Prevents double newlines on Windows','Makes it faster','Required for DictWriter'],ans:1,exp:'On Windows, Python adds \\r\\n. Without newline="", CSV files get blank lines between rows.'},
+{q:'What does print(text, file=f) do?',choices:['Prints to console','Error','Writes text to file f','Creates file'],ans:1,exp:'print() with file= parameter writes to a file instead of console. Automatically adds newline.'},
+{q:'What error occurs when writing without permission?',choices:['FileNotFoundError','ValueError','PermissionError','WriteError'],ans:2,exp:'PermissionError is raised when the OS denies write access to a file or directory.'},
+{q:'How do you write JSON with readable indentation?',choices:['json.dump(data, f)','json.dump(data, f, indent=4)','json.dumps(data, pretty=True)','json.write(data, f, indent=True)'],ans:1,exp:'indent=4 in json.dump() formats the JSON with 4-space indentation for human readability.'},
+{q:'How do you write all lines at once efficiently?',choices:['Multiple f.write() calls','f.writelines(lines)','f.write(str(lines))','f.append(lines)'],ans:1,exp:'f.writelines(list_of_strings) writes all strings in the list to the file efficiently.'},
+]},
+
+{id:'deletefiles',section:'File Handling',icon:'🗑️',title:'Python Delete Files',color:'#ef4444',
+desc:'Python\'s os and shutil modules handle file and directory deletion. Always check if a file exists before deleting, and use try/except to handle permission errors gracefully.',
+concepts:[
+{name:'Deleting Files & Directories',explain:'os.remove() for files. os.rmdir() for empty dirs. shutil.rmtree() for non-empty.',
+code:`<span class="kw">import</span> os, shutil\n\n<span class="cm"># Delete a file</span>\n<span class="kw">if</span> os.path.exists(<span class="st">"old.txt"</span>):\n    os.remove(<span class="st">"old.txt"</span>)\n\n<span class="cm"># Delete empty directory</span>\nos.rmdir(<span class="st">"empty_folder"</span>)\n\n<span class="cm"># Delete directory and ALL contents</span>\nshutil.rmtree(<span class="st">"entire_folder"</span>)\n\n<span class="cm"># Rename/move a file</span>\nos.rename(<span class="st">"old.txt"</span>, <span class="st">"new.txt"</span>)\nshutil.move(<span class="st">"file.txt"</span>, <span class="st">"folder/"</span>)`},
+{name:'pathlib (Modern Approach)',explain:'pathlib.Path provides object-oriented file system operations.',
+code:`<span class="kw">from</span> pathlib <span class="kw">import</span> <span class="cls">Path</span>\n\np = <span class="cls">Path</span>(<span class="st">"myfile.txt"</span>)\n\n<span class="kw">if</span> p.exists():\n    p.unlink()         <span class="cm"># delete file\n\n</span><span class="cm"># Directory operations</span>\nd = <span class="cls">Path</span>(<span class="st">"myfolder"</span>)\nd.mkdir(exist_ok=<span class="kw">True</span>)\nd.rmdir()              <span class="cm"># delete empty dir`},
+],
+objectives:[
+{n:1,t:'Delete files with <strong>os.remove()</strong>.'},
+{n:2,t:'Delete EMPTY directories with <strong>os.rmdir()</strong>.'},
+{n:3,t:'Delete non-empty directories with <strong>shutil.rmtree()</strong>.'},
+{n:4,t:'Always check existence with <strong>os.path.exists()</strong> before deleting.'},
+{n:5,t:'Use <strong>try/except</strong> to handle FileNotFoundError and PermissionError.'},
+{n:6,t:'Rename files with <strong>os.rename(old, new)</strong>.'},
+{n:7,t:'Move files with <strong>shutil.move(src, dst)</strong>.'},
+{n:8,t:'Copy files with <strong>shutil.copy()</strong>.'},
+{n:9,t:'Use <strong>pathlib.Path</strong> for modern, object-oriented file operations.'},
+{n:10,t:'Know that <strong>deletion is permanent</strong> — there is no recycle bin in Python.'},
+],
+problems:[
+{q:'Which function deletes a single file?',choices:['os.delete()','os.remove()','shutil.remove()','file.delete()'],ans:1,exp:'os.remove(filename) deletes a single file. Raises FileNotFoundError if not found.'},
+{q:'What does os.rmdir() require?',choices:['Any directory','Non-empty directory','Empty directory','Permission'],ans:2,exp:'os.rmdir() only deletes EMPTY directories. Use shutil.rmtree() for directories with contents.'},
+{q:'What does shutil.rmtree() do?',choices:['Deletes one file','Deletes empty directory','Deletes directory and ALL its contents recursively','Moves directory'],ans:2,exp:'shutil.rmtree() recursively deletes a directory and everything inside it. Use with caution!'},
+{q:'How should you safely delete a file?',choices:['os.remove("f")','if os.path.exists("f"): os.remove("f")','del "f"','remove("f")'],ans:1,exp:'Check existence first to avoid FileNotFoundError. Better: use try/except FileNotFoundError.'},
+{q:'What does os.rename("old.txt","new.txt") do?',choices:['Copies file','Deletes old, creates new','Renames/moves file','Error'],ans:2,exp:'os.rename() renames (or moves) a file. Old path is removed, new path is created.'},
+{q:'What module is needed for shutil.rmtree()?',choices:['os','sys','shutil','path'],ans:2,exp:'shutil module (shell utilities). import shutil then shutil.rmtree(), shutil.copy(), shutil.move().'},
+{q:'What does Path("file.txt").unlink() do?',choices:['Links file','Deletes the file','Opens file','Creates symlink'],ans:1,exp:'pathlib Path.unlink() deletes the file. Modern alternative to os.remove().'},
+{q:'Is Python file deletion recoverable?',choices:['Yes, goes to recycle bin','No — permanent deletion','Yes with os.restore()','Only if backed up first'],ans:1,exp:'Python deletion is PERMANENT — files are NOT sent to recycle bin. Always verify before deleting.'},
+{q:'How do you copy a file?',choices:['os.copy()','shutil.copy(src,dst)','file.copy(src,dst)','copy(src,dst)'],ans:1,exp:'shutil.copy(source, destination) copies a file. shutil.copy2() also copies metadata.'},
+{q:'What does Path.mkdir(exist_ok=True) do?',choices:['Error if exists','Creates dir, no error if it already exists','Always overwrites','Only creates if empty'],ans:1,exp:'exist_ok=True prevents FileExistsError if directory already exists.'},
+]},
+
+];
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+const state = {
+  answered: {},   // {topicId: {qIdx: true/false}}
+  scores: {},     // {topicId: correctCount}
+  total: 0,
+  totalCorrect: 0
+};
+
+TOPICS.forEach(t => {
+  state.answered[t.id] = {};
+  state.scores[t.id] = 0;
+});
+
+// ══════════════════════════════════════════════
+// RENDER SIDEBAR
+// ══════════════════════════════════════════════
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  const sections = [...new Set(TOPICS.map(t => t.section))];
+  let html = '';
+  sections.forEach(sec => {
+    html += `<div class="sg-hdr">${sec}</div>`;
+    TOPICS.filter(t => t.section === sec).forEach(t => {
+      const sc = state.scores[t.id];
+      const ans = Object.keys(state.answered[t.id]).length;
+      const isDone = ans === t.problems.length;
+      const cls = isDone ? 'done' : ans > 0 ? 'partial' : '';
+      html += `<div class="si ${cls}" id="si-${t.id}" onclick="showPage('${t.id}')">
+        <span class="icon">${t.icon}</span>
+        <span class="lbl">${t.title}</span>
+        <span class="sc">${sc}/${t.problems.length}</span>
+      </div>`;
+    });
+  });
+  sb.innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// HOME PAGE
+// ══════════════════════════════════════════════
+function buildHome() {
+  const sections = [...new Set(TOPICS.map(t => t.section))];
+  const totalQ = TOPICS.reduce((s,t) => s + t.problems.length, 0);
+  const totalT = TOPICS.length;
+
+  const modCards = sections.map(sec => {
+    const ts = TOPICS.filter(t => t.section === sec);
+    const icons = ts.slice(0,3).map(t=>t.icon).join('');
+    return `<div class="mc" onclick="showPage('${ts[0].id}')">
+      <div class="mc-icon">${icons}</div>
+      <div class="mc-name">${sec}</div>
+      <div class="mc-desc">${ts.map(t=>t.title).join(', ')}</div>
+      <div class="mc-count">${ts.length} topics · ${ts.reduce((s,t)=>s+t.problems.length,0)} questions</div>
+    </div>`;
+  }).join('');
+
+  return `<div class="page active" id="page-home">
+    <div class="home-hero">
+      <h1>Master <span class="hl1">Python</span><br><span class="hl2">This Week</span> 🐍</h1>
+      <p>Complete Python coverage from syntax to OOP to file handling. Every concept explained clearly with examples, 10 objectives to master, and 10 coding problems to test your understanding.</p>
+    </div>
+    <div class="home-stats">
+      <div class="stat-card"><div class="stat-num">${totalT}</div><div class="stat-lbl">Topics Covered</div></div>
+      <div class="stat-card"><div class="stat-num">${totalQ}</div><div class="stat-lbl">Practice Problems</div></div>
+      <div class="stat-card"><div class="stat-num">8</div><div class="stat-lbl">Sections</div></div>
+      <div class="stat-card"><div class="stat-num" id="home-done">0</div><div class="stat-lbl">Questions Done</div></div>
+    </div>
+    <div class="module-grid">${modCards}</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════
+// TOPIC PAGE
+// ══════════════════════════════════════════════
+function buildTopicPage(t) {
+  const sectionIdx = TOPICS.findIndex(x => x.id === t.id);
+  const prevT = sectionIdx > 0 ? TOPICS[sectionIdx - 1] : null;
+  const nextT = sectionIdx < TOPICS.length - 1 ? TOPICS[sectionIdx + 1] : null;
+
+  // Concept cards
+  const half = Math.ceil(t.concepts.length / 2);
+  const cols = t.concepts.map((c,i) => {
+    const colClass = t.concepts.length === 1 ? 'single' : '';
+    return `<div class="card">
+      <div class="card-bar" style="background:${t.color}"></div>
+      <h3>📌 ${c.name}</h3>
+      <p>${c.explain}</p>
+      <div class="code-wrap">
+        <div class="code-top">
+          <div class="cdot" style="background:#ff5f56"></div>
+          <div class="cdot" style="background:#ffbd2e"></div>
+          <div class="cdot" style="background:#27c93f"></div>
+          <span class="clbl">Python</span>
+        </div>
+        <pre>${c.code}</pre>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Objectives
+  const objHtml = t.objectives.map(o => `
+    <div class="obj">
+      <span class="obj-n">${o.n}</span>
+      <p>${o.t}</p>
+    </div>`).join('');
+
+  // Problems
+  const probHtml = t.problems.map((p,i) => {
+    const answered = state.answered[t.id][i] !== undefined;
+    const isCorrect = state.answered[t.id][i];
+    const cardCls = answered ? (isCorrect ? 'ok' : 'no') : '';
+
+    const optsHtml = p.choices.map((c,j) => {
+      let cls = '';
+      if (answered) {
+        if (j === p.ans) cls = 'ok';
+        else if (state.answered[t.id][i] === false && j === state.answered[t.id][`choice_${i}`]) cls = 'no';
+      }
+      return `<button class="opt ${cls}" id="opt-${t.id}-${i}-${j}"
+        onclick="answer('${t.id}',${i},${j})"
+        ${answered ? 'disabled' : ''}>${c}</button>`;
+    }).join('');
+
+    const fbCls = answered ? (isCorrect ? 'ok' : 'no') : '';
+    const fbShow = answered ? 'show' : '';
+
+    return `<div class="prob ${cardCls}" id="prob-${t.id}-${i}">
+      <div class="pnum">Problem ${i+1} of ${t.problems.length}</div>
+      <div class="pq">${p.q}</div>
+      ${p.ctx ? `<div class="pctx">${p.ctx}</div>` : ''}
+      ${p.code ? `<div class="pcode">${escHtml(p.code)}</div>` : ''}
+      <div class="opts">${optsHtml}</div>
+      <div class="fb ${fbCls} ${fbShow}" id="fb-${t.id}-${i}">
+        ${answered ? (isCorrect ? '✅ Correct! ' : '❌ Not quite. ') + p.exp : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Score section
+  const answeredCount = Object.keys(state.answered[t.id]).filter(k => !k.includes('choice')).length;
+  const scoreNow = state.scores[t.id];
+  const isDone = answeredCount === t.problems.length;
+
+  let resultHtml = '';
+  if (isDone) {
+    const pct = scoreNow / t.problems.length;
+    const emoji = pct === 1 ? '🏆' : pct >= .8 ? '🎉' : pct >= .6 ? '👍' : '📚';
+    const msg = pct === 1 ? 'Perfect! You truly mastered this topic.' : pct >= .8 ? 'Excellent work! Almost perfect.' : pct >= .6 ? 'Good job! Review the missed concepts.' : 'Keep going — re-read the explanations and try again.';
+    const barW = Math.round(pct * 100);
+    resultHtml = `<div class="result show" id="result-${t.id}">
+      <div class="res-emoji">${emoji}</div>
+      <div class="res-score" style="color:${pct>=.8?'#22c55e':pct>=.6?'#eab308':'#ef4444'}">${scoreNow}/${t.problems.length}</div>
+      <div class="res-lbl">${msg}</div>
+      <div class="res-bar"><div class="res-fill" id="rf-${t.id}" style="width:0%"></div></div>
+      ${nextT ? `<button class="next-btn" onclick="showPage('${nextT.id}')">Next: ${nextT.title} →</button>` : '<button class="next-btn" onclick="showPage(\'home\')">🏠 Back to Home</button>'}
+    </div>`;
+  }
+
+  const navBtns = `<div class="topic-nav">
+    ${prevT ? `<button class="tnav prev" onclick="showPage('${prevT.id}')">← ${prevT.title}</button>` : ''}
+    ${nextT ? `<button class="tnav next" onclick="showPage('${nextT.id}')">${nextT.title} →</button>` : ''}
+  </div>`;
+
+  const gridCls = t.concepts.length === 1 ? 'cards-grid single' : 'cards-grid';
+
+  return `<div class="page" id="page-${t.id}">
+    <div class="t-breadcrumb"><span>${t.section}</span> → ${t.title}</div>
+    <div class="t-title">${t.icon} ${t.title}</div>
+    <div class="t-desc">${t.desc}</div>
+
+    <div class="${gridCls}">${cols}</div>
+
+    <div class="sec-hdr">
+      <h2>🎯 Learning Objectives</h2>
+      <span class="badge">10 objectives</span>
+    </div>
+    <div class="obj-list">${objHtml}</div>
+
+    <hr class="div">
+
+    <div class="quiz-hdr">
+      <h2>💻 Coding Problems</h2>
+      <span class="quiz-prog" id="qprog-${t.id}">${answeredCount} / ${t.problems.length} answered · ${scoreNow} correct</span>
+    </div>
+    ${probHtml}
+    ${resultHtml}
+    ${navBtns}
+  </div>`;
+}
+
+// ══════════════════════════════════════════════
+// ANSWER HANDLER
+// ══════════════════════════════════════════════
+function answer(topicId, qIdx, choice) {
+  if (state.answered[topicId][qIdx] !== undefined) return;
+  const t = TOPICS.find(x => x.id === topicId);
+  const p = t.problems[qIdx];
+  const correct = choice === p.ans;
+
+  state.answered[topicId][qIdx] = correct;
+  state.answered[topicId][`choice_${qIdx}`] = choice;
+
+  if (correct) {
+    state.scores[topicId]++;
+    state.totalCorrect++;
+  }
+  state.total++;
+
+  // Style options
+  p.choices.forEach((_, j) => {
+    const btn = document.getElementById(`opt-${topicId}-${qIdx}-${j}`);
+    if (btn) {
+      btn.disabled = true;
+      if (j === p.ans) btn.classList.add('ok');
+      else if (j === choice && !correct) btn.classList.add('no');
+    }
+  });
+
+  // Feedback
+  const fb = document.getElementById(`fb-${topicId}-${qIdx}`);
+  if (fb) {
+    fb.textContent = (correct ? '✅ Correct! ' : '❌ Not quite. ') + p.exp;
+    fb.className = `fb show ${correct ? 'ok' : 'no'}`;
+  }
+
+  // Card style
+  const card = document.getElementById(`prob-${topicId}-${qIdx}`);
+  if (card) card.classList.add(correct ? 'ok' : 'no');
+
+  // Update progress counter
+  const answeredCount = Object.keys(state.answered[topicId]).filter(k => !k.includes('choice')).length;
+  const prog = document.getElementById(`qprog-${topicId}`);
+  if (prog) prog.textContent = `${answeredCount} / ${t.problems.length} answered · ${state.scores[topicId]} correct`;
+
+  // Update sidebar
+  updateSidebarItem(topicId);
+  updateTopBar();
+
+  // Check completion
+  if (answeredCount === t.problems.length) {
+    showResult(topicId);
+  }
+}
+
+function showResult(topicId) {
+  const t = TOPICS.find(x => x.id === topicId);
+  const nextT = TOPICS[TOPICS.indexOf(t) + 1];
+  const score = state.scores[topicId];
+  const pct = score / t.problems.length;
+  const emoji = pct === 1 ? '🏆' : pct >= .8 ? '🎉' : pct >= .6 ? '👍' : '📚';
+  const msg = pct === 1 ? 'Perfect! You truly mastered this topic.' : pct >= .8 ? 'Excellent work! Almost perfect.' : pct >= .6 ? 'Good job! Review the missed concepts.' : 'Keep going — re-read the explanations and try again.';
+  const color = pct >= .8 ? '#22c55e' : pct >= .6 ? '#eab308' : '#ef4444';
+  const barW = Math.round(pct * 100);
+
+  const existing = document.getElementById(`result-${topicId}`);
+  if (existing) {
+    existing.className = 'result show';
+    existing.innerHTML = `<div class="res-emoji">${emoji}</div>
+      <div class="res-score" style="color:${color}">${score}/${t.problems.length}</div>
+      <div class="res-lbl">${msg}</div>
+      <div class="res-bar"><div class="res-fill" id="rf-${topicId}" style="width:0%"></div></div>
+      ${nextT ? `<button class="next-btn" onclick="showPage('${nextT.id}')">Next: ${nextT.title} →</button>` : '<button class="next-btn" onclick="showPage(\'home\')">🏠 Back to Home</button>'}`;
+    setTimeout(() => {
+      const rf = document.getElementById(`rf-${topicId}`);
+      if (rf) rf.style.width = barW + '%';
+    }, 100);
+    return;
+  }
+
+  const container = document.querySelector(`#page-${topicId} .topic-nav`);
+  const div = document.createElement('div');
+  div.className = 'result show';
+  div.id = `result-${topicId}`;
+  div.innerHTML = `<div class="res-emoji">${emoji}</div>
+    <div class="res-score" style="color:${color}">${score}/${t.problems.length}</div>
+    <div class="res-lbl">${msg}</div>
+    <div class="res-bar"><div class="res-fill" id="rf-${topicId}" style="width:0%"></div></div>
+    ${nextT ? `<button class="next-btn" onclick="showPage('${nextT.id}')">Next: ${nextT.title} →</button>` : '<button class="next-btn" onclick="showPage(\'home\')">🏠 Back to Home</button>'}`;
+  if (container) container.before(div);
+  setTimeout(() => {
+    const rf = document.getElementById(`rf-${topicId}`);
+    if (rf) rf.style.width = barW + '%';
+  }, 100);
+}
+
+function updateSidebarItem(topicId) {
+  const t = TOPICS.find(x => x.id === topicId);
+  const sc = state.scores[topicId];
+  const ans = Object.keys(state.answered[topicId]).filter(k => !k.includes('choice')).length;
+  const isDone = ans === t.problems.length;
+  const el = document.getElementById(`si-${topicId}`);
+  if (!el) return;
+  el.className = `si ${isDone ? 'done' : ans > 0 ? 'partial' : ''}`;
+  const scEl = el.querySelector('.sc');
+  if (scEl) scEl.textContent = `${sc}/${t.problems.length}`;
+}
+
+function updateTopBar() {
+  const totalQ = TOPICS.reduce((s,t) => s + t.problems.length, 0);
+  const totalAns = Object.values(state.answered).reduce((s,t) => s + Object.keys(t).filter(k=>!k.includes('choice')).length, 0);
+  const totalCorr = Object.values(state.scores).reduce((s,v) => s + v, 0);
+  const pct = totalAns / totalQ * 100;
+  document.getElementById('topProg').style.width = pct + '%';
+  document.getElementById('topStat').textContent = `${totalCorr} / ${totalQ} correct`;
+  const hd = document.getElementById('home-done');
+  if (hd) hd.textContent = totalAns;
+}
+
+// ══════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════
+let currentPage = 'home';
+const pageCache = {};
+
+function showPage(id) {
+  // Hide current
+  const curr = document.querySelector('.page.active');
+  if (curr) curr.classList.remove('active');
+
+  // Update sidebar
+  document.querySelectorAll('.si').forEach(s => s.classList.remove('active'));
+
+  if (id === 'home') {
+    currentPage = 'home';
+    const hp = document.getElementById('page-home');
+    if (hp) { hp.classList.add('active'); updateHome(); }
+    document.getElementById('mainArea').scrollTop = 0;
+    window.scrollTo(0,0);
+    return;
+  }
+
+  // Show sidebar item
+  const siEl = document.getElementById(`si-${id}`);
+  if (siEl) siEl.classList.add('active');
+
+  currentPage = id;
+
+  // Check if page exists
+  let pg = document.getElementById(`page-${id}`);
+  if (!pg) {
+    const t = TOPICS.find(x => x.id === id);
+    if (!t) return;
+    const html = buildTopicPage(t);
+    document.getElementById('mainArea').insertAdjacentHTML('beforeend', html);
+    pg = document.getElementById(`page-${id}`);
+  }
+
+  pg.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function updateHome() {
+  const totalAns = Object.values(state.answered).reduce((s,t) => s + Object.keys(t).filter(k=>!k.includes('choice')).length, 0);
+  const el = document.getElementById('home-done');
+  if (el) el.textContent = totalAns;
+}
+
+// ══════════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════════
+function filterSidebar(q) {
+  const term = q.toLowerCase();
+  document.querySelectorAll('.si').forEach(el => {
+    const text = el.querySelector('.lbl').textContent.toLowerCase();
+    el.style.display = text.includes(term) ? '' : 'none';
+  });
+}
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('out');
+    document.getElementById('app').style.display = 'block';
+
+    buildSidebar();
+    document.getElementById('mainArea').innerHTML = buildHome();
+
+    // Show first topic in sidebar as active none yet
+    setTimeout(() => {
+      document.getElementById('splash').style.display = 'none';
+    }, 700);
+  }, 2600);
+});
+</script>
+</body>
+</html>
